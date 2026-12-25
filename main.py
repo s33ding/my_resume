@@ -8,10 +8,12 @@ from plotly.offline import plot
 from jinja2 import Template
 import subprocess
 import webbrowser
+import json
 
 # AWS Resources
-dynamodb = boto3.resource('dynamodb')
-s3 = boto3.client('s3')
+session = boto3.Session(profile_name='s33ding', region_name='us-east-1')
+dynamodb = session.resource('dynamodb')
+s3 = session.client('s3')
 
 # Constants
 TABLE_NAME = 'ProgressTracker'
@@ -188,18 +190,25 @@ HOMEPAGE_TEMPLATE = '''
     td {
         background-color: #444;
     }
+    .multiline-graph-container {
+        margin: 60px auto;
+        width: 95%;
+        max-width: 1200px;
+        border: 2px solid #00b7ff;
+        padding: 20px;
+        background-color: #333;
+        border-radius: 10px;
+    }
+    .multiline-graph-container h2 {
+        text-align: center;
+        color: #00b7ff;
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
 </style>
 </head>
 <body>
 <h1>Tracked Items</h1>
-<ul>
-{% for item_id in item_ids %}
-<li><a href="{{ base_url }}/{{ item_id }}/index.html">{{ item_id }}</a></li>
-{% endfor %}
-</ul>
-
-
-
 <div class="graph-container">
     <h2 style="text-align:center;">Latest Progress Overview</h2>
     <table>
@@ -213,6 +222,7 @@ HOMEPAGE_TEMPLATE = '''
         {% endfor %}
     </table>
 </div>
+
 
 <div class="links-container subtle-links">
     <a href="https://github.com/s33ding?tab=projects" target="_blank">View my GitHub Projects</a><br><br>
@@ -243,6 +253,7 @@ def write_progress():
         print(f"{idx + 1}. {item_id}")
     selected = int(input("Enter the number: ")) - 1
     item_id = item_ids[selected]
+    print(f"Selected: {item_id}")
 
     progress = int(input("Enter current progress %: "))
     timestamp = (datetime.utcnow() - timedelta(hours=3)).isoformat()
@@ -252,7 +263,7 @@ def write_progress():
     items = sorted(response['Items'], key=lambda x: x['Timestamp'])
 
     df = pd.DataFrame(items)
-    df['Timestamp'] = pd.to_datetime(df['Timestamp'])
+    df['Timestamp'] = pd.to_datetime(df['Timestamp'], format='ISO8601')
     df['ProgressPercentage'] = df['ProgressPercentage'].astype(int)
 
     os.makedirs(f'temp/{item_id}', exist_ok=True)
@@ -412,7 +423,7 @@ def generate_homepage():
     html = Template(HOMEPAGE_TEMPLATE).render(
         item_ids=item_ids,
         latest_progress=latest_progress,
-        base_url=BASE_URL
+        base_url=BASE_URL,
     )
 
     os.makedirs("temp", exist_ok=True)
@@ -432,7 +443,7 @@ def update_all_pages():
         items = sorted(response['Items'], key=lambda x: x['Timestamp'])
 
         df = pd.DataFrame(items)
-        df['Timestamp'] = pd.to_datetime(df['Timestamp'])
+        df['Timestamp'] = pd.to_datetime(df['Timestamp'], format='ISO8601')
         df['ProgressPercentage'] = df['ProgressPercentage'].astype(int)
 
         os.makedirs(f'temp/{item_id}', exist_ok=True)
@@ -459,14 +470,19 @@ Choose an action:
         """)
         choice = input("Enter choice [1-6]: ").strip()
         if choice == '1':
+            print("Selected: Write Progress")
             write_progress()
         elif choice == '2':
+            print("Selected: Create Item")
             create_item()
         elif choice == '3':
+            print("Selected: Delete Item")
             delete_item()
         elif choice == '4':
+            print("Selected: Show Published URLs")
             print_urls()
         elif choice == '5':
+            print("Selected: Update All Pages")
             update_all_pages()
         elif choice == '6':
             print("Goodbye!")
