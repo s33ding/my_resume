@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Publish accomplishments and dash pages",
+      "trigger": "PostFileSave",
+      "description": "When accomplishments.csv is saved, regenerate accomplishments.html and dash.html and upload them to the robertomdiniz bucket (s33ding profile).",
+      "matcher": "my_certificates/learning_records/accomplishments\\.csv$",
+      "action": {
+        "type": "command",
+        "command": "cd /home/roberto/Github/my_resume && python3 -m portfolio.publish_site >&2",
+        "timeout": 180
+      }
+    }
+  ]
+}

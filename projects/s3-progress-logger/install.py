@@ -8,7 +8,7 @@ TABLE_NAME = "ProgressTracker"
 INDEX_DOCUMENT = "index.html"
 
 # === CloudFormation Template === #
-template_body = f'''
+template_body = f"""
 AWSTemplateFormatVersion: '2010-09-09'
 Resources:
   ProgressBucket:
@@ -50,33 +50,37 @@ Resources:
         - AttributeName: Timestamp
           KeyType: RANGE
       BillingMode: PAY_PER_REQUEST
-'''
+"""
+
 
 def deploy_stack():
-    cf = boto3.client('cloudformation')
+    cf = boto3.Session(profile_name="s33ding", region_name="us-east-1").client(
+        "cloudformation"
+    )
     try:
         print("Checking if stack exists...")
         cf.describe_stacks(StackName=STACK_NAME)
         print(f"Stack '{STACK_NAME}' already exists.")
         return
     except botocore.exceptions.ClientError as e:
-        if 'does not exist' not in str(e):
+        if "does not exist" not in str(e):
             raise
         print("Stack does not exist. Creating now...")
 
-    response = cf.create_stack(
+    cf.create_stack(
         StackName=STACK_NAME,
         TemplateBody=template_body,
-        Capabilities=['CAPABILITY_NAMED_IAM']
+        Capabilities=["CAPABILITY_NAMED_IAM"],
     )
     print("Stack creation initiated...")
-    waiter = cf.get_waiter('stack_create_complete')
+    waiter = cf.get_waiter("stack_create_complete")
     waiter.wait(StackName=STACK_NAME)
     print(f"Stack '{STACK_NAME}' created successfully.")
+
 
 def main():
     deploy_stack()
 
-if __name__ == '__main__':
-    main()
 
+if __name__ == "__main__":
+    main()

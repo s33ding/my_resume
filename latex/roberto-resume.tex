@@ -34,41 +34,75 @@
 \setlength{\tabcolsep}{0in}%
 \titleformat{\section}{\it\vspace{3pt}}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]%
 \pdfgentounicode=1%
-\newcommand{\resumeItem}[1]{\item{#1 \vspace{-3pt}}}%
-\newcommand{\resumeSubheading}[4]{\vspace{-1pt}\item\begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}\textbf{#1} & #2 \\\textit{\small #3} & \textit{\small #4} \\\end{tabular*}\vspace{-8pt}}%
+\newcommand{\resumeItem}[1]{\item{#1}}%
+\newcommand{\resumeSubheading}[4]{\vspace{4pt}\item\textbf{#1}\hfill #2\\\textit{\small #3}\hfill\textit{\small #4}\vspace{2pt}}%
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-2pt}}%
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}%
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt]}%
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}%
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt, parsep=0pt]}%
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt, parsep=0pt]}%
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}%
 %
 \begin{document}%
 \normalsize%
 \begin{center}%
 {\large \textbf{Roberto Moreira Diniz}} \\ \vspace{3pt}%
-{\normalsize \textbf{Data Engineer}} \\ \vspace{3pt}%
+{\normalsize \textbf{Data Architect}} \\ \vspace{3pt}%
 \end{center}%
 \begin{center}%
-City: Brasilia, Brazil \quad \textbullet \quad \href{https://wa.me/qr/UYOUX2DZ7BYHI1}{Phone: +55 (61) 98234-0088} \quad \textbullet \quad \href{https://www.linkedin.com/in/s33ding/}{LinkedIn: @s33ding} \quad \textbullet \quad \href{mailto:robertomdiniz@protonmail.com}{Email: robertomdiniz@protonmail.com} \quad \textbullet \quad \href{https://github.com/s33ding}{Github: @s33ding}%
+City: Brasilia, Brazil \quad \textbullet \quad \href{https://wa.me/qr/UYOUX2DZ7BYHI1}{Phone: +55 (61) 98234-0088} \quad \textbullet \quad \href{https://www.linkedin.com/in/s33ding/}{LinkedIn: @s33ding} \quad \textbullet \quad \href{mailto:contato@levav.it}{Email: contato@levav.it} \quad \textbullet \quad \href{https://github.com/s33ding}{Github: @s33ding}%
 \end{center}%
 \section*{About Me}%
 \label{sec:AboutMe}%
-I am a data engineer with three years of experience building scalable data pipelines, managing data lakes, and integrating cloud solutions. Skilled in PySpark, AWS, Docker, and Linux, I focus on data quality, automation, and efficiency. I hold the AWS Developer Associate and KCNA certifications, and am currently preparing for the CKA and AWS DevOps Engineer Professional exams.
+Data Architect and Engineer with 5 years of experience building data platforms on AWS and Kubernetes, across healthcare, government and education. I design and run serverless, event{-}driven and streaming architectures, big data pipelines and infrastructure for generative AI, with a focus on automation (CI/CD, Terraform) and observability. Founder of Levav{-}IT, a data architecture and platform consultancy. AWS Certified Developer – Associate | KCNA
 
 %
 \section*{Professional Experience}%
 \label{sec:ProfessionalExperience}%
 \resumeSubHeadingListStart%
-\resumeSubheading{Data Engineer (Full-Time)}{Jul 2022 - Present}{Ti.Saúde}{Recife, Brazil}%
+\resumeSubheading{DataOps Engineer (Contract)}{Jul 2026 - Present}{NeoLabsAI}{Remote}%
 \resumeItemListStart%
-\resumeItem{Create data pipelines}%
-\resumeItem{Maintain and build data storage systems in the cloud to be used by other areas of the company}%
-\resumeItem{Analyze and extract insights from the data}%
+\resumeItem{Contract role (remote). Skills: Apache Kafka, Python, Multicloud, Leadership Development, Serverless Computing, Big Data, Kubernetes, Data Engineering, ETL, CI/CD, Data Science, MongoDB, Neo4j, Streaming, Web Scraping}%
 \resumeItemListEnd%
-\resumeSubheading{Data Engineer (Internship)}{Nov 2021 - Apr 2022}{Ministry of Communications (Government)}{Brasilia, Federal District, Brazil}%
+\resumeSubheading{Founder \& Data Architect}{May 2026 - Present}{Levav-IT}{Brasilia, Brazil}%
 \resumeItemListStart%
-\resumeItem{Support the analysis of problems and technical solutions of data integration on projects related to internet connectivity in the national territory}%
+\resumeItem{Founded a data engineering consultancy and currently build the data solutions behind a fraud detection application on banking transactions for a financial sector client (confidential)}%
+\resumeItemListEnd%
+\resumeSubheading{Volunteer (Part-time)}{May 2026 - Jul 2026}{Br.ino}{Brasilia, Brazil (on-site)}%
+\resumeItemListStart%
+\resumeItem{Volunteered to democratize technology for younger generations, assisting in robotics workshops and educational initiatives}%
+\resumeItemListEnd%
+\resumeSubheading{Researcher - Data Infrastructure Lead (funasa.dataiesb.com)}{Mar 2026 - Sep 2026}{BigData FUNASA Project - FUNASA and IESB}{Brasilia, Brazil}%
+\resumeItemListStart%
+\resumeItem{Led the on-premises Kubernetes (K8s) data platform (Spark, Airflow, Trino, OpenSearch, SeaweedFS) that serves 16 public FUNASA dashboards and a generative AI assistant for querying the data}%
+\resumeItem{Automated deployments with CI/CD and implemented observability for AI (LangFuse) and infrastructure (Prometheus, Grafana)}%
+\resumeItemListEnd%
+\resumeSubheading{Cloud Infrastructure Lead - DataIESB Platform (dataiesb.com)}{Jan 2024 - Nov 2026}{DataIESB - IESB}{Brasilia, Brazil}%
+\resumeItemListStart%
+\resumeItem{Designed and operate the serverless AWS infrastructure (S3, CloudFront, API Gateway, Lambda, Cognito) where students publish data projects, provisioning the whole environment, including EKS, with Terraform and CI/CD}%
+\resumeItem{Structure the team's technical organization, defining processes and responsibilities}%
+\resumeItemListEnd%
+\resumeSubheading{Data Engineer (Contract)}{Dec 2025 - Mar 2026}{NuageIT}{Brasilia, Brazil}%
+\resumeItemListStart%
+\resumeItem{Built streaming and big data pipelines on AWS using Kafka, Apache Iceberg and Athena}%
+\resumeItemListEnd%
+\resumeSubheading{Data Engineer}{Jul 2022 - Nov 2025}{Ti.Saude}{Recife, Brazil (remote)}%
+\resumeItemListStart%
+\resumeItem{Implemented the company big data platform on EKS: PySpark and Airflow in production, an S3 data lake with medallion architecture, and Metabase dashboards for business teams}%
+\resumeItem{Built a CI/CD automation platform that runs internal scripts, including certificate transfer, data catalog and recurring ETLs}%
+\resumeItem{Developed serverless solutions (Lambda, S3) that export structured and unstructured customer data}%
+\resumeItem{Migrated doctor and clinic data across environments, using cascading inserts to preserve referential integrity, and supported the deployment of AI and data applications, using pytest}%
+\resumeItem{Worked on data quality control for the company's data pipelines}%
+\resumeItemListEnd%
+\resumeSubheading{President}{Nov 2021 - Feb 2024}{DatAí - Junior Enterprise}{Brasilia, Brazil}%
+\resumeItemListStart%
+\resumeItem{Founded DatAí and led its business organization from the ground up, structuring governance, roles and responsibilities, and internal processes}%
+\resumeItem{Built and led the team, coordinating projects from planning to delivery}%
+\resumeItem{Represented the organization and managed its operations as President}%
+\resumeItemListEnd%
+\resumeSubheading{Data Engineering Intern}{Nov 2021 - Apr 2022}{Ministry of Communications}{Brasilia, Brazil}%
+\resumeItemListStart%
+\resumeItem{Supported data integration for nationwide internet connectivity projects}%
 \resumeItemListEnd%
 \resumeSubHeadingListEnd
 
@@ -76,10 +110,14 @@ I am a data engineer with three years of experience building scalable data pipel
 \section*{Education}%
 \label{sec:Education}%
 \resumeSubHeadingListStart%
-\resumeSubheading{Bachelor’s degree in Data Science and Artificial Intelligence}{Feb 2021 - Present}{Instituto de Educação Superior de Brasília (IESB)}{}%
+\resumeSubheading{Bachelor's degree in Data Science and Artificial Intelligence}{Feb 2021 - 2026 (completed)}{Instituto de Educação Superior de Brasília (IESB)}{}%
+\resumeItemListStart%
+\resumeItem{Completed in the 2nd semester of 2026. Performance average 8.73/10 across 55 subjects: 22 SS (superior, 9.0-10.0), 14 MS (upper medium, 7.0-8.9), 18 MM (medium, 5.0-6.9) and 1 dispensed}%
+\resumeItem{Official IESB declaration of 2026-12-25. Verification code on request (iesb.alunodigital.com.br/ValidarDocumento.aspx)}%
+\resumeItemListEnd%
 \resumeSubHeadingListEnd%
 \resumeSubHeadingListStart%
-\resumeSubheading{Bachelor’s degree in Architecture and Urbanism}{Graduated on September 16, 2020}{Centro Universitário de Brasília (UniCEUB)}{}%
+\resumeSubheading{Bachelor's degree in Architecture and Urbanism}{Graduated on September 16, 2020}{Centro Universitário de Brasília (UniCEUB)}{}%
 \resumeSubHeadingListEnd
 
 %
@@ -87,16 +125,12 @@ I am a data engineer with three years of experience building scalable data pipel
 \label{sec:TechnicalSkills}%
 \begin{multicols}{2}%
 \resumeItemListStart%
-\item Programming: Python, SQL, Bash, Java%
-\item Cloud \& Infrastructure: AWS (Boto3, Lambda, Glue, S3, EC2, AWS CLI, CloudFormation, VPC, RDS, IAM, SSM, QuickSight, Lake Formation, Amazon Athena, EventBridge, SNS, RedShift, DynamoDB, Kinesis, Amazon Q, Bedrock, CloudWatch, KMS, CodeBuild, EKS, ECR, API Gateway, Cognito, Route53, ACM)%
-\item DevSecOps: Docker, Git, CI/CD, Chaos Engineering, Kubernetes, Security, Least Privilege Access, Cryptography, Terraform, Snyk%
-\item Data Engineering: PySpark, Airflow, Kafka, Data Quality%
-\item AI \& Machine Learning: Scikit-learn, MLlib (Spark), spaCy, LLMOps, AI Agents%
-\item Databases: PostgreSQL, MySQL, Redis, MongoDB, Hadoop, SQLite%
-\item Data Analysis: Pandas, EDA, Inference, Scipy, NumPy%
-\item Monitoring \& Testing: Prometheus, Grafana, Pytest%
-\item Web \& Visualization: Flask, Django, PowerBI, Plotly, MetaBase, Streamlit%
-\item Systems: Linux Servers%
+\item Programming: Python, SQL, Bash%
+\item Data Engineering: PySpark, Airflow, Kafka, Trino, Apache Iceberg, Medallion Architecture, Data Quality%
+\item AWS: Lambda, SAM, Glue, S3, Athena, EKS, RDS, API Gateway, Cognito, CloudFront, CodeBuild, IAM%
+\item DevOps: Kubernetes, Docker, Terraform, CI/CD, Prometheus, Grafana, Linux%
+\item Databases: PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, BigQuery%
+\item AI \& Visualization: LLMOps, LangFuse, AI Agents, Scikit-learn, Metabase, Streamlit, Power BI%
 \resumeItemListEnd%
 \end{multicols}%
 \vspace{0.5em}
@@ -108,8 +142,6 @@ I am a data engineer with three years of experience building scalable data pipel
 \begin{itemize}[leftmargin=0.15in, label={}]%
 \item%
 \textbf{English}: TOEFL (Oct 2020) - \href{http://robertomdiniz.s3-website-us-east-1.amazonaws.com/accomplishments/english_TOEFL_my_score.pdf}{View certificate: (Link)}%
-\item%
-\textbf{English}: Casa Thomas Jefferson (Sep 2017) - \href{http://robertomdiniz.s3-website-us-east-1.amazonaws.com/accomplishments/english_Casa%20Thomas%20Jefferson.pdf}{View certificate: (Link)}%
 \end{itemize}
 
 %

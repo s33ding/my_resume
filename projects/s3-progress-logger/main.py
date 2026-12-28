@@ -1,26 +1,26 @@
-import boto3
-import pandas as pd
 import os
 import shutil
-from datetime import datetime, timedelta
-from plotly.graph_objs import Scatter, Layout, Figure
-from plotly.offline import plot
-from jinja2 import Template
 import subprocess
 import webbrowser
-import json
+from datetime import datetime, timedelta
+
+import boto3
+import pandas as pd
+from jinja2 import Template
+from plotly.graph_objs import Figure, Layout, Scatter
+from plotly.offline import plot
 
 # AWS Resources
-session = boto3.Session(profile_name='s33ding', region_name='us-east-1')
-dynamodb = session.resource('dynamodb')
-s3 = session.client('s3')
+session = boto3.Session(profile_name="s33ding", region_name="us-east-1")
+dynamodb = session.resource("dynamodb")
+s3 = session.client("s3")
 
 # Constants
-TABLE_NAME = 'ProgressTracker'
-BUCKET_NAME = 's33ding-progress'
-BASE_URL = f'https://{BUCKET_NAME}.s3.amazonaws.com'
+TABLE_NAME = "ProgressTracker"
+BUCKET_NAME = "s33ding-progress"
+BASE_URL = f"https://{BUCKET_NAME}.s3.amazonaws.com"
 
-ITEM_TEMPLATE = '''
+ITEM_TEMPLATE = """
 <html>
 <head><title>Progress Report</title>
 <style>
@@ -117,11 +117,10 @@ ITEM_TEMPLATE = '''
 
 </body>
 </html>
-'''
+"""
 
 
-
-HOMEPAGE_TEMPLATE = '''
+HOMEPAGE_TEMPLATE = """
 <html>
 <head><title>All Progress Items</title>
 <style>
@@ -232,18 +231,29 @@ HOMEPAGE_TEMPLATE = '''
 
 </body>
 </html>
-'''
+"""
+
 
 def create_progress_graph(df, item_id):
-    trace = Scatter(x=df['Timestamp'], y=df['ProgressPercentage'], mode='lines+markers', name='Progress')
-    layout = Layout(title=f'Progress Over Time - {item_id}', xaxis=dict(title='Time'), yaxis=dict(title='Progress %', range=[0, 100]))
+    trace = Scatter(
+        x=df["Timestamp"],
+        y=df["ProgressPercentage"],
+        mode="lines+markers",
+        name="Progress",
+    )
+    layout = Layout(
+        title=f"Progress Over Time - {item_id}",
+        xaxis=dict(title="Time"),
+        yaxis=dict(title="Progress %", range=[0, 100]),
+    )
     fig = Figure(data=[trace], layout=layout)
-    return plot(fig, output_type='div', include_plotlyjs='cdn')
+    return plot(fig, output_type="div", include_plotlyjs="cdn")
+
 
 def write_progress():
     table = dynamodb.Table(TABLE_NAME)
-    response = table.scan(ProjectionExpression='ItemID')
-    item_ids = sorted(set(item['ItemID'] for item in response['Items']))
+    response = table.scan(ProjectionExpression="ItemID")
+    item_ids = sorted(set(item["ItemID"] for item in response["Items"]))
     if not item_ids:
         print("No items found.")
         return
@@ -258,22 +268,33 @@ def write_progress():
     progress = int(input("Enter current progress %: "))
     timestamp = (datetime.utcnow() - timedelta(hours=3)).isoformat()
 
-    table.put_item(Item={'ItemID': item_id, 'Timestamp': timestamp, 'ProgressPercentage': progress})
-    response = table.query(KeyConditionExpression=boto3.dynamodb.conditions.Key('ItemID').eq(item_id))
-    items = sorted(response['Items'], key=lambda x: x['Timestamp'])
+    table.put_item(
+        Item={"ItemID": item_id, "Timestamp": timestamp, "ProgressPercentage": progress}
+    )
+    response = table.query(
+        KeyConditionExpression=boto3.dynamodb.conditions.Key("ItemID").eq(item_id)
+    )
+    items = sorted(response["Items"], key=lambda x: x["Timestamp"])
 
     df = pd.DataFrame(items)
-    df['Timestamp'] = pd.to_datetime(df['Timestamp'], format='ISO8601')
-    df['ProgressPercentage'] = df['ProgressPercentage'].astype(int)
+    df["Timestamp"] = pd.to_datetime(df["Timestamp"], format="ISO8601")
+    df["ProgressPercentage"] = df["ProgressPercentage"].astype(int)
 
-    os.makedirs(f'temp/{item_id}', exist_ok=True)
+    os.makedirs(f"temp/{item_id}", exist_ok=True)
     graph_div = create_progress_graph(df, item_id)
-    html = Template(ITEM_TEMPLATE).render(item_id=item_id, data=items, graph_div=graph_div)
-    with open(f'temp/{item_id}/index.html', 'w') as f:
+    html = Template(ITEM_TEMPLATE).render(
+        item_id=item_id, data=items, graph_div=graph_div
+    )
+    with open(f"temp/{item_id}/index.html", "w") as f:
         f.write(html)
 
-    s3.upload_file(f'temp/{item_id}/index.html', BUCKET_NAME, f'{item_id}/index.html', ExtraArgs={'ContentType': 'text/html'})
-    shutil.rmtree(f'temp/{item_id}')
+    s3.upload_file(
+        f"temp/{item_id}/index.html",
+        BUCKET_NAME,
+        f"{item_id}/index.html",
+        ExtraArgs={"ContentType": "text/html"},
+    )
+    shutil.rmtree(f"temp/{item_id}")
     generate_homepage()
     print(f"Uploaded: {BASE_URL}/{item_id}/index.html")
 
@@ -291,14 +312,17 @@ def create_item():
     item_id = input("Enter new ItemID: ")
     table = dynamodb.Table(TABLE_NAME)
     timestamp = (datetime.utcnow() - timedelta(hours=3)).isoformat()
-    table.put_item(Item={'ItemID': item_id, 'Timestamp': timestamp, 'ProgressPercentage': 0})
+    table.put_item(
+        Item={"ItemID": item_id, "Timestamp": timestamp, "ProgressPercentage": 0}
+    )
     print(f"Item {item_id} created.")
     generate_homepage()
 
+
 def delete_item():
     table = dynamodb.Table(TABLE_NAME)
-    items = table.scan()['Items']
-    unique_ids = sorted(set(item['ItemID'] for item in items))
+    items = table.scan()["Items"]
+    unique_ids = sorted(set(item["ItemID"] for item in items))
     if not unique_ids:
         print("No items to delete.")
         return
@@ -308,19 +332,21 @@ def delete_item():
         print(f"{i + 1}. {item_id}")
     index = int(input("Select item to delete: ")) - 1
     confirm = input(f"Type DELETE to confirm deletion of '{unique_ids[index]}': ")
-    if confirm != 'DELETE':
+    if confirm != "DELETE":
         print("Cancelled.")
         return
 
     item_id = unique_ids[index]
-    to_delete = [i for i in items if i['ItemID'] == item_id]
+    to_delete = [i for i in items if i["ItemID"] == item_id]
     for entry in to_delete:
-        table.delete_item(Key={'ItemID': entry['ItemID'], 'Timestamp': entry['Timestamp']})
+        table.delete_item(
+            Key={"ItemID": entry["ItemID"], "Timestamp": entry["Timestamp"]}
+        )
 
     s3_objects = s3.list_objects_v2(Bucket=BUCKET_NAME, Prefix=f"{item_id}/")
-    if 'Contents' in s3_objects:
-        for obj in s3_objects['Contents']:
-            s3.delete_object(Bucket=BUCKET_NAME, Key=obj['Key'])
+    if "Contents" in s3_objects:
+        for obj in s3_objects["Contents"]:
+            s3.delete_object(Bucket=BUCKET_NAME, Key=obj["Key"])
 
     print(f"Deleted '{item_id}' from DynamoDB and S3.")
     generate_homepage()
@@ -340,7 +366,9 @@ def _open_in_firefox_new_window(url: str) -> bool:
     # 2) Flatpak Firefox
     if shutil.which("flatpak"):
         try:
-            subprocess.Popen(["flatpak", "run", "org.mozilla.firefox", "--new-window", url])
+            subprocess.Popen(
+                ["flatpak", "run", "org.mozilla.firefox", "--new-window", url]
+            )
             return True
         except Exception:
             pass
@@ -363,8 +391,8 @@ def _open_in_firefox_new_window(url: str) -> bool:
 
 def print_urls():
     table = dynamodb.Table(TABLE_NAME)
-    items = table.scan(ProjectionExpression='ItemID').get('Items', [])
-    unique_ids = sorted({item.get('ItemID') for item in items if 'ItemID' in item})
+    items = table.scan(ProjectionExpression="ItemID").get("Items", [])
+    unique_ids = sorted({item.get("ItemID") for item in items if "ItemID" in item})
 
     if not unique_ids:
         print("No items found.")
@@ -378,13 +406,19 @@ def print_urls():
         print(f"{i}. {url}")
     print(f"h. Homepage: {homepage}")
 
-    choice = input("\nChoose one to open in Firefox (number, 'h' for homepage, or Enter to skip): ").strip().lower()
+    choice = (
+        input(
+            "\nChoose one to open in Firefox (number, 'h' for homepage, or Enter to skip): "
+        )
+        .strip()
+        .lower()
+    )
     if not choice:
         print("Skipping open.")
         return
 
     target = None
-    if choice == 'h':
+    if choice == "h":
         target = homepage
     else:
         try:
@@ -407,18 +441,21 @@ def print_urls():
 def generate_homepage():
     table = dynamodb.Table(TABLE_NAME)
     response = table.scan()
-    items = response['Items']
+    items = response["Items"]
     item_ids = sorted(set(item["ItemID"] for item in items))
 
     latest_entries = {}
     for item in items:
-        item_id = item['ItemID']
-        ts = item['Timestamp']
-        if (item_id not in latest_entries) or (ts > latest_entries[item_id]['Timestamp']):
+        item_id = item["ItemID"]
+        ts = item["Timestamp"]
+        if (item_id not in latest_entries) or (
+            ts > latest_entries[item_id]["Timestamp"]
+        ):
             latest_entries[item_id] = item
 
-    latest_progress = sorted(latest_entries.values(), key=lambda x: x['ProgressPercentage'], reverse=True)
-
+    latest_progress = sorted(
+        latest_entries.values(), key=lambda x: x["ProgressPercentage"], reverse=True
+    )
 
     html = Template(HOMEPAGE_TEMPLATE).render(
         item_ids=item_ids,
@@ -427,35 +464,51 @@ def generate_homepage():
     )
 
     os.makedirs("temp", exist_ok=True)
-    with open('temp/index.html', 'w') as f:
+    with open("temp/index.html", "w") as f:
         f.write(html)
-    s3.upload_file('temp/index.html', BUCKET_NAME, 'index.html', ExtraArgs={'ContentType': 'text/html'})
-    os.remove('temp/index.html')
+    s3.upload_file(
+        "temp/index.html",
+        BUCKET_NAME,
+        "index.html",
+        ExtraArgs={"ContentType": "text/html"},
+    )
+    os.remove("temp/index.html")
+
 
 def update_all_pages():
     print("Updating all pages...")
     table = dynamodb.Table(TABLE_NAME)
-    response = table.scan(ProjectionExpression='ItemID')
-    item_ids = sorted(set(item['ItemID'] for item in response['Items']))
+    response = table.scan(ProjectionExpression="ItemID")
+    item_ids = sorted(set(item["ItemID"] for item in response["Items"]))
 
     for item_id in item_ids:
-        response = table.query(KeyConditionExpression=boto3.dynamodb.conditions.Key('ItemID').eq(item_id))
-        items = sorted(response['Items'], key=lambda x: x['Timestamp'])
+        response = table.query(
+            KeyConditionExpression=boto3.dynamodb.conditions.Key("ItemID").eq(item_id)
+        )
+        items = sorted(response["Items"], key=lambda x: x["Timestamp"])
 
         df = pd.DataFrame(items)
-        df['Timestamp'] = pd.to_datetime(df['Timestamp'], format='ISO8601')
-        df['ProgressPercentage'] = df['ProgressPercentage'].astype(int)
+        df["Timestamp"] = pd.to_datetime(df["Timestamp"], format="ISO8601")
+        df["ProgressPercentage"] = df["ProgressPercentage"].astype(int)
 
-        os.makedirs(f'temp/{item_id}', exist_ok=True)
+        os.makedirs(f"temp/{item_id}", exist_ok=True)
         graph_div = create_progress_graph(df, item_id)
-        html = Template(ITEM_TEMPLATE).render(item_id=item_id, data=items, graph_div=graph_div)
-        with open(f'temp/{item_id}/index.html', 'w') as f:
+        html = Template(ITEM_TEMPLATE).render(
+            item_id=item_id, data=items, graph_div=graph_div
+        )
+        with open(f"temp/{item_id}/index.html", "w") as f:
             f.write(html)
 
-        s3.upload_file(f'temp/{item_id}/index.html', BUCKET_NAME, f'{item_id}/index.html', ExtraArgs={'ContentType': 'text/html'})
-        shutil.rmtree(f'temp/{item_id}')
+        s3.upload_file(
+            f"temp/{item_id}/index.html",
+            BUCKET_NAME,
+            f"{item_id}/index.html",
+            ExtraArgs={"ContentType": "text/html"},
+        )
+        shutil.rmtree(f"temp/{item_id}")
 
     generate_homepage()
+
 
 def main():
     while True:
@@ -469,27 +522,27 @@ Choose an action:
 6. Exit
         """)
         choice = input("Enter choice [1-6]: ").strip()
-        if choice == '1':
+        if choice == "1":
             print("Selected: Write Progress")
             write_progress()
-        elif choice == '2':
+        elif choice == "2":
             print("Selected: Create Item")
             create_item()
-        elif choice == '3':
+        elif choice == "3":
             print("Selected: Delete Item")
             delete_item()
-        elif choice == '4':
+        elif choice == "4":
             print("Selected: Show Published URLs")
             print_urls()
-        elif choice == '5':
+        elif choice == "5":
             print("Selected: Update All Pages")
             update_all_pages()
-        elif choice == '6':
+        elif choice == "6":
             print("Goodbye!")
             break
         else:
             print("Invalid option. Try again.")
 
-if __name__ == '__main__':
-    main()
 
+if __name__ == "__main__":
+    main()

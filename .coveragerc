@@ -1,0 +1,24 @@
+# Coverage gate for the modules that hold data rules (ids, filenames, CSV integrity, Lambda handlers).
+# CI fails below fail_under. Raise it as tests are added; never lower it without a reason in the PR.
+[run]
+include =
+    portfolio/courses_db.py
+    portfolio/add_certificate.py
+    portfolio/group_cover.py
+    portfolio/pdi_goal.py
+    portfolio/verify_sync.py
+    portfolio/activity_series.py
+    portfolio/activity_analysis_llm.py
+    portfolio/build.py
+    portfolio/pdi.py
+    portfolio/s3.py
+    portfolio/github_private.py
+    portfolio/transcript.py
+    portfolio/publish_site.py
+    portfolio/site_pages.py
+    backend/src/accomplishments/app.py
+    backend/src/goals/app.py
+
+[report]
+show_missing = false
+fail_under = 70

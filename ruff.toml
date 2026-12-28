@@ -1,0 +1,45 @@
+# Lint and format settings for the whole repo (CI: .github/workflows/ci.yml).
+# Style: PEP 8 (pycodestyle E/W, pep8-naming N), sorted imports (I), modern
+# syntax (UP), pyflakes (F) and bandit-style security checks (S).
+# Check: ruff check .      Format: ruff format .
+target-version = "py313"
+line-length = 88
+extend-exclude = [
+    ".venv",
+    ".venv-dev",
+    "backend/.aws-sam",
+    "tf",
+]
+
+[lint]
+select = ["E", "W", "F", "I", "N", "UP", "S"]
+ignore = [
+    "S101",   # assert in tests
+    "S603",   # subprocess without shell: every call passes a fixed argv list
+    "S607",   # partial executable path: pdflatex, gh and aws are found on PATH by design
+]
+
+[lint.per-file-ignores]
+# Fakes mimic boto3 keyword names (Item, Key, ...); /tmp is only used as scratch.
+"tests/**" = ["S108", "N803"]
+# Long lines are inside HTML, JS, LaTeX or LLM-prompt templates and resume text.
+# Wrapping them would change the generated output.
+"portfolio/site_pages.py" = ["E501", "S608"]  # HTML text, not SQL
+"portfolio/resume_html.py" = ["E501"]
+"portfolio/resume_latex.py" = ["E501"]
+"portfolio/config.py" = ["E501"]
+"portfolio/layout.py" = ["E501"]
+"portfolio/group_cover.py" = ["E501"]  # LaTeX template
+# Reviewed 2026-12: the LLM prompt is text; the scripts hand data to each other
+# through fixed /tmp files on a single-user machine.
+"portfolio/activity_analysis_llm.py" = ["E501", "S108"]
+"portfolio/activity_series.py" = ["S108", "S310"]
+# Reviewed: URLs are fixed https endpoints (GitHub API), never user input.
+"backend/src/github_contributions/app.py" = ["S310"]
+"portfolio/github_private.py" = ["S310"]
+# Reviewed: the command is a fixed string built in the script (TeX Live
+# installer), no user input.
+"scripts/install_latexlive.py" = ["S602"]
+# Templates (E501). S110 reviewed: optional browser launchers must fall through
+# to the next one when they fail.
+"projects/s3-progress-logger/main.py" = ["E501", "S110"]

@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work (resume build, site publishing, Lambda API, logger)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not report security problems here: see SECURITY.md (private advisory)."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Resume generator (main.py), Site publishing, Courses (CSV / DynamoDB / S3), Backend API (Lambda), Progress logger, Infrastructure (Terraform), Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and output
+      description: Commands and logs. Remove account ids, tokens and personal data.
+      render: shell

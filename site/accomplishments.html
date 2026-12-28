@@ -1,875 +1,919 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accomplishments Dashboard</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f4f4f4; cursor: pointer; }
-        input, select { margin-bottom: 10px; padding: 8px; width: 100%; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Diniz — Accomplishments</title>
+<meta name="description" content="Courses and certifications earned by Roberto Moreira Diniz.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://roberto.levav.it/accomplishments.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='56' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2338bdf8'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="media/fonts/rubik-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+})();
+</script>
+
 </head>
 <body>
-    <h2 style="text-align: center;">Accomplishments Dashboard</h2>
-    <input type="text" id="search" onkeyup="filterTable()" placeholder="Search for courses..">
+<nav class="navbar" aria-label="Main navigation">
+  <div class="navbar__inner">
+    <a class="navbar__brand" href="index.html">Roberto <span>Diniz</span></a>
+    <ul class="navbar__links"><li><a class="navbar__link" href="index.html">Resume</a></li><li><a class="navbar__link navbar__link--active" href="accomplishments.html" aria-current="page">Courses</a></li><li><a class="navbar__link" href="dash.html">Dashboard</a></li></ul>
+    <div class="navbar__tools">
+      
+      <button class="chip-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch between dark and light theme">
+        <span id="themeIcon" aria-hidden="true">&#9728;</span>
+        <span id="themeLabel" data-light="Light" data-dark="Dark">Light</span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="page">
+    <div class="wrap">
+        <header class="page-head">
+            <p class="section__label">Courses &amp; certifications</p>
+            <h1>Accomplishments</h1>
+            <p>Every entry links to its certificate. Roberto Moreira Diniz.</p>
+            <div class="section__divider"></div>
+        </header>
 
-    <label for="yearFilter">Filter by Year:</label>
-    <select id="yearFilter" onchange="filterData()">
-        <option value="">All Years</option>
-        <option value='2025'>2025</option>
+        <div class="stats">
+            <div><strong id="totalCourses">0</strong> Entries</div>
+            <div><strong id="totalHours">0</strong> Total Hours</div>
+            <div><strong id="totalPlatforms">0</strong> Platforms</div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="search" onkeyup="filterData()" placeholder="Search for courses...">
+            <select id="yearFilter" onchange="filterData()">
+                <option value="">All Years</option>
+                <option value='2026'>2026</option>
+<option value='2025'>2025</option>
 <option value='2024'>2024</option>
 <option value='2023'>2023</option>
 <option value='2022'>2022</option>
 <option value='2021'>2021</option>
-    </select>
-
-    <label for="platformFilter">Filter by Platform:</label>
-    <select id="platformFilter" onchange="filterData()">
-        <option value="">All Platforms</option>
-        <option value=' KodeKloud'> KodeKloud</option>
-<option value='A Cloud Guru'>A Cloud Guru</option>
+            </select>
+            <select id="platformFilter" onchange="filterData()">
+                <option value="">All Platforms</option>
+                <option value='A Cloud Guru'>A Cloud Guru</option>
 <option value='AWS Skill Builder'>AWS Skill Builder</option>
 <option value='Amazon Web Services Training and Certification'>Amazon Web Services Training and Certification</option>
 <option value='CodeCademy'>CodeCademy</option>
 <option value='DataCamp'>DataCamp</option>
 <option value='GitHub'>GitHub</option>
+<option value='KodeKloud'>KodeKloud</option>
 <option value='Pluralsight'>Pluralsight</option>
 <option value='The Linux Foundation'>The Linux Foundation</option>
 <option value='TryHackMe'>TryHackMe</option>
 <option value='Udemy'>Udemy</option>
-    </select>
-
-    <label for="typeFilter">Filter by Type:</label>
-    <select id="typeFilter" onchange="filterData()">
-        <option value="">All Types</option>
-        <option value='Course'>Course</option>
+            </select>
+            <select id="typeFilter" onchange="filterData()">
+                <option value="">All Types</option>
+                <option value='Course'>Course</option>
 <option value='Professional Certification'>Professional Certification</option>
-    </select>
+            </select>
+        </div>
 
-    <div>
-        <p><strong>Total Courses:</strong> <span id="totalCourses">0</span></p>
-        <p><strong>Total Hours:</strong> <span id="totalHours">0</span></p>
-    </div>
-
-    <table id="data-table">
-        <thead>
-            <tr>
-                <th onclick="sortTable(0, 'str')">Course</th>
-                <th onclick="sortTable(1, 'num')">Hours</th>
-                <th onclick="sortTable(2, 'str')">Platform</th>
-                <th onclick="sortTable(3, 'str')">Type</th>
-                <th onclick="sortTable(4, 'str')">Date</th>
-                <th>Link</th>
-            </tr>
-        </thead>
-        <tbody>
-            
-        <tr data-year="2025" data-hours="4.22" data-platform=" KodeKloud" data-type="Course">
-            <td>Event Streaming with Kafka</td>
-            <td>4.22</td>
-            <td> KodeKloud</td>
-            <td>Course</td>
-            <td>2025-12-07</td>
-            <td><a href=" https://s33ding.s3.us-east-1.amazonaws.com/accomplishments/kodekloud-Event_Streaming_with_Kafka.pdf" target="_blank">View</a></td>
+        <table id="data-table">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0, 'str')">Course</th>
+                    <th onclick="sortTable(1, 'num')">Hours</th>
+                    <th onclick="sortTable(2, 'str')">Platform</th>
+                    <th onclick="sortTable(3, 'str')">Type</th>
+                    <th onclick="sortTable(4, 'str')">Date</th>
+                    <th>Certificate</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr data-year="2026" data-date="2026-12-28" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Model Validation in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-12-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Model%20Validation%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
         </tr>
-    
 
-        <tr data-year="2025" data-hours="0.6" data-platform="Pluralsight" data-type="Course">
-            <td>Deploy Serverless Functions Using AWS
+        <tr data-year="2026" data-date="2026-11-29" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Supervised Learning with scikit-learn</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-11-29</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Supervised%20Learning%20with%20scikit-learn.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-11-02" data-hours="2.5" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Kiro: From Basics to Advanced Features</td>
+            <td data-label="Hours">2.5</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-11-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/aws_Kiro%20-%20From%20Basics%20to%20Advanced%20Features.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-03-27" data-hours="0.2" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Developing LLMs on Amazon Bedrock</td>
+            <td data-label="Hours">0.2</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-03-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Developing%20LLMs%20on%20Amazon%20Bedrock.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-31" data-hours="1.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Apache Iceberg (3 courses)</td>
+            <td data-label="Hours">1.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-31</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Apache%20Iceberg%20%283%20courses%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-18" data-hours="1.3" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Mastering the Command Line Interface (CLI)</td>
+            <td data-label="Hours">1.3</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_mastering_the_command_line_interface_CLI.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-07" data-hours="3.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon Athena Deep Dive</td>
+            <td data-label="Hours">3.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Amazon%20Athena%20Deep%20Dive.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-12-17" data-hours="0.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Change Data Capture (CDC) Pipelines with AWS</td>
+            <td data-label="Hours">0.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-12-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Change%20Data%20Capture%20%28CDC%29%20Pipelines%20with%20AWS.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-12-07" data-hours="4.22" data-platform="KodeKloud" data-type="Course" data-expires="">
+            <td data-label="Course">Event Streaming with Kafka</td>
+            <td data-label="Hours">4.22</td>
+            <td data-label="Platform">KodeKloud</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-12-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.us-east-1.amazonaws.com/accomplishments/kodekloud-Event_Streaming_with_Kafka.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-10-09" data-hours="0.6" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Deploy Serverless Functions Using AWS
 SAM</td>
-            <td>0.6</td>
-            <td>Pluralsight</td>
-            <td>Course</td>
-            <td>2025-10-09</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Deploy%20Serverless%20Functions%20Using%20AWS.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="7.5" data-platform="TryHackMe" data-type="Course">
-            <td>Pre Security</td>
-            <td>7.5</td>
-            <td>TryHackMe</td>
-            <td>Course</td>
-            <td>2025-09-30</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/thm_pre_security.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="1.5" data-platform="Pluralsight" data-type="Course">
-            <td>Agile Fundamentals</td>
-            <td>1.5</td>
-            <td>Pluralsight</td>
-            <td>Course</td>
-            <td>2025-08-27</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Agile%20Fundamentals.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="0.3" data-platform="Pluralsight" data-type="Course">
-            <td>Introduction to Amazon Q</td>
-            <td>0.3</td>
-            <td>Pluralsight</td>
-            <td>Course</td>
-            <td>2025-07-28</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Introduction%20to%20Amazon%20Q.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="1.0" data-platform="DataCamp" data-type="Course">
-            <td>LLMOps Concepts</td>
-            <td>1.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-08-06</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_LLMOps.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="nan" data-platform="The Linux Foundation" data-type="Professional Certification">
-            <td>KCNA: Kubernetes and Cloud Native Associate Certification Exam</td>
-            <td>nan</td>
-            <td>The Linux Foundation</td>
-            <td>Professional Certification</td>
-            <td>2025-07-31</td>
-            <td><a href="https://www.credly.com/badges/c7f64b7f-6389-491a-8358-7738ddf68deb/linked_in?t=t0a4qz" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="7.0" data-platform="Pluralsight" data-type="Course">
-            <td>Kubernetes and Cloud Native Associate (KCNA) - Preparation Training Course</td>
-            <td>7.0</td>
-            <td>Pluralsight</td>
-            <td>Course</td>
-            <td>2025-07-28</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_kcna.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="1.5" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to AI Agents</td>
-            <td>1.5</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-07-25</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AI%20Agents.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="2.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Apache Kafka</td>
-            <td>2.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-05-23</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_kafka.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="nan" data-platform="GitHub" data-type="Professional Certification">
-            <td>GitHub Foundations Certificate</td>
-            <td>nan</td>
-            <td>GitHub</td>
-            <td>Professional Certification</td>
-            <td>2025-05-18</td>
-            <td><a href="https://www.credly.com/badges/94f4f4dd-00a8-4d5e-a179-45f94c5ef785/linked_in?t=swhg11" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="3.0" data-platform="GitHub" data-type="Course">
-            <td>Intermediate GitHub Concepts</td>
-            <td>3.0</td>
-            <td>GitHub</td>
-            <td>Course</td>
-            <td>2025-05-03</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20GitHub%20Concepts.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to PySpark</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-03-22</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20PySpark.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="nan" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification">
-            <td>AWS Certified Developer - Associate (DVA-C02)</td>
-            <td>nan</td>
-            <td>Amazon Web Services Training and Certification</td>
-            <td>Professional Certification</td>
-            <td>2025-03-17</td>
-            <td><a href="https://www.credly.com/badges/c90e1b8d-a98d-41f7-9084-724fbf3660bd/linked_in_profile" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="2.0" data-platform="DataCamp" data-type="Course">
-            <td>Intermediate Git</td>
-            <td>2.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-03-01</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Git.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="2.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Git</td>
-            <td>2.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-02-07</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Git.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Intermediate Docker</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2025-02-02</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Docker.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2025" data-hours="42.1" data-platform="A Cloud Guru" data-type="Course">
-            <td>AWS Certified Developer – Associate (DVA-C02) - Preparation Course</td>
-            <td>42.1</td>
-            <td>A Cloud Guru</td>
-            <td>Course</td>
-            <td>2025-01-25</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru-AWS%20Certified%20Developer%20-%20Associate.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Understanding Modern Data Architecture</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-12-16</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Modern%20Data%20Architecture.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="1.5" data-platform="A Cloud Guru" data-type="Course">
-            <td>Terraform Quickstart</td>
-            <td>1.5</td>
-            <td>A Cloud Guru</td>
-            <td>Course</td>
-            <td>2024-08-19</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Terraform_Quickstart.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="3.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Kubernetes</td>
-            <td>3.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-08-08</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction_to_Kubernetes.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="2.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Data Quality</td>
-            <td>2.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-08-01</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Quality.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="3.0" data-platform="Udemy" data-type="Course">
-            <td>Firebase with Firebase Admin SDK</td>
-            <td>3.0</td>
-            <td>Udemy</td>
-            <td>Course</td>
-            <td>2024-05-07</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Python%20Firebase%20with%20Firebase%20Admin%20SDK.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to MongoDB in Python</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-04-19</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20MongoDB%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Testing in Python</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-03-27</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Testing%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Docker</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-03-11</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Docker.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Object-Oriented Programming in Python</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2024-01-18</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Object-Oriented%20Programming%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2024" data-hours="2.0" data-platform="A Cloud Guru" data-type="Course">
-            <td>Hands-On Chaos Engineering with AWS Fault Injection Simulator</td>
-            <td>2.0</td>
-            <td>A Cloud Guru</td>
-            <td>Course</td>
-            <td>2024-01-06</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_View_Hands-On_Chaos_Engineering_with_AWS_Fault_Injection_Simulator.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Intermediate Python3</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2023-11-02</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Intermediate_Python3.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="16.2" data-platform="A Cloud Guru" data-type="Course">
-            <td>AWS Certified Cloud Practitioner (CLF-C01) - Preparation Course</td>
-            <td>16.2</td>
-            <td>A Cloud Guru</td>
-            <td>Course</td>
-            <td>2023-09-15</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloud_guru_aws_practitioner.webp" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course">
-            <td>Amazon EMR Getting Started</td>
-            <td>1.0</td>
-            <td>AWS Skill Builder</td>
-            <td>Course</td>
-            <td>2023-09-09</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Amazon%20EMR%20Getting%20Started.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="2.6" data-platform="A Cloud Guru" data-type="Course">
-            <td>Hadoop Quick Start</td>
-            <td>2.6</td>
-            <td>A Cloud Guru</td>
-            <td>Course</td>
-            <td>2023-09-09</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Hadoop_Quick_Start.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="4.5" data-platform="Udemy" data-type="Course">
-            <td>Hands-on with Amazon Redshift</td>
-            <td>4.5</td>
-            <td>Udemy</td>
-            <td>Course</td>
-            <td>2023-08-07</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Hands-on%20with%20Amazon%20Redshift.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Feature Engineering with PySpark</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2023-06-25</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Feature%20Engineering%20with%20PySpark.pdf%20" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="1.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to ChatGPT</td>
-            <td>1.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2023-04-07</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_chatgpt.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Joining Data in SQL</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2023-02-24</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Joining%20Data%20in%20SQL.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Intermediate SQL</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2023-02-12</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20SQL.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to AWS Boto in Python</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2023-02-06</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AWS%20Boto%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Introduction to Big Data with PySpark</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2022-12-12</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Introduction%20to%20Big%20Data%20with%20PySpark.png" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Cleaning Data with PySpark</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-11-15</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Cleaning%20Data%20with%20PySpark.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="7.5" data-platform="Udemy" data-type="Course">
-            <td>AWS Lambda - A Practical Guide</td>
-            <td>7.5</td>
-            <td>Udemy</td>
-            <td>Course</td>
-            <td>2022-10-20</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_AWS%20Lambda%20-%20A%20Practical%20Guide.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course">
-            <td>Getting Started with AWS Glue</td>
-            <td>1.0</td>
-            <td>AWS Skill Builder</td>
-            <td>Course</td>
-            <td>2022-10-14</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Glue.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Big Data Fundamentals with PySpark</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-10-13</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Big%20Data%20Fundamentals%20with%20PySpark.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to SQL Server</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-09-17</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20SQL%20Server.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="2.0" data-platform="AWS Skill Builder" data-type="Course">
-            <td>AWS Lambda Foundations </td>
-            <td>2.0</td>
-            <td>AWS Skill Builder</td>
-            <td>Course</td>
-            <td>2022-08-13</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Lambda.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Foundations of Probability in Python</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-06-23</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Foundations%20of%20Probability%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Scala</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-05-05</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Scala.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Pyspark</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-04-20</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction%20to%20pyspark.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Creating PostgreSQL Databases</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-04-18</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Creating%20PostgreSQL%20Databases.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Airflow in Python</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-03-04</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Airflow%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Relational Databases in SQL</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-03-03</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Relational%20Databases%20in%20SQL.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Data Engineering</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-26</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Engineering.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="2.0" data-platform="DataCamp" data-type="Course">
-            <td>Understanding Cloud Computing</td>
-            <td>2.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-25</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Cloud%20Computing.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Writing Efficient Code with Pandas</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-24</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Code%20with%20Pandas.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Bash Scripting</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-22</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Bash%20Scripting.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Data Processing in Shell</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-20</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Data%20Processing%20in%20Shell.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to  Shell</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-19</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20%20Shell.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Regular Expressions in Python</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-15</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Regular%20Expressions%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Writing Efficient Python Code</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-02-11</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Python%20Code.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Introduction to Power BI</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-01-23</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Power%20BI.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="nan" data-platform="DataCamp" data-type="Course">
-            <td>Python Data Science Toolbox (Part 2)</td>
-            <td>nan</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-01-23</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Python%20Data%20Science%20Toolbox%20%28Part%202%29.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2022" data-hours="4.0" data-platform="DataCamp" data-type="Course">
-            <td>Streamlined Data Ingestion with Pandas</td>
-            <td>4.0</td>
-            <td>DataCamp</td>
-            <td>Course</td>
-            <td>2022-01-22</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Streamlined%20Data%20Ingestion%20with%20Pandas.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Exploratory Data Analysis in Python</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-12-31</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Exploratory%20Data%20Analysis%20in%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn the Basics of Regular Expressions</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-10-10</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Basics%20of%20Regular%20Expressions.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>How to Clean Data with Python</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-09-06</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_How%20to%20Clean%20Data%20with%20Python.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn Bash Scripting</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-08-27</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Bash%20Scripting.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn Statistics with NumPy</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-08-22</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Statistics%20with%20NumPy.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn the Command Line</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-08-17</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Command%20Line.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn SQL Course</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-07-16</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20SQL%20Course.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn Python 3</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-04-14</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Python3.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2021" data-hours="nan" data-platform="CodeCademy" data-type="Course">
-            <td>Learn Data Analysis with Pandas</td>
-            <td>nan</td>
-            <td>CodeCademy</td>
-            <td>Course</td>
-            <td>2021-02-10</td>
-            <td><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Data%20Analysis%20with%20Pandas.pdf" target="_blank">View</a></td>
-        </tr>
-    
-
-        <tr data-year="2023" data-hours="nan" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification">
-            <td>AWS Certified Cloud Practitioner (CLF-C01)</td>
-            <td>nan</td>
-            <td>Amazon Web Services Training and Certification</td>
-            <td>Professional Certification</td>
-            <td>2023-11-20</td>
-            <td><a href="https://www.credly.com/badges/e84a8faf-0385-4c17-b24e-f8caa5ff1e88/linked_in_profile" target="_blank">View</a></td>
-        </tr>
-    
-        </tbody>
-    </table>
+            <td data-label="Hours">0.6</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-10-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Deploy%20Serverless%20Functions%20Using%20AWS.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-10-02" data-hours="1.2" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon SageMaker (4 courses)</td>
+            <td data-label="Hours">1.2</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-10-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Amazon%20SageMaker%20%284%20courses%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-09-30" data-hours="7.5" data-platform="TryHackMe" data-type="Course" data-expires="">
+            <td data-label="Course">Pre Security</td>
+            <td data-label="Hours">7.5</td>
+            <td data-label="Platform">TryHackMe</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-09-30</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/thm_pre_security.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-08-27" data-hours="1.5" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Agile Fundamentals</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-08-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Agile%20Fundamentals.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-08-06" data-hours="1.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">LLMOps Concepts</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-08-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_LLMOps.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-31" data-hours="" data-platform="The Linux Foundation" data-type="Professional Certification" data-expires="2027-08-01">
+            <td data-label="Course">KCNA: Kubernetes and Cloud Native Associate Certification Exam</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">The Linux Foundation</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-07-31</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/c7f64b7f-6389-491a-8358-7738ddf68deb/linked_in?t=t0a4qz" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-28" data-hours="7.0" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Kubernetes and Cloud Native Associate (KCNA) - Preparation Training Course</td>
+            <td data-label="Hours">7.0</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_kcna.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-28" data-hours="0.3" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Amazon Q</td>
+            <td data-label="Hours">0.3</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Introduction%20to%20Amazon%20Q.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-25" data-hours="1.5" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to AI Agents</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AI%20Agents.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-23" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Apache Kafka</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-05-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_kafka.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-18" data-hours="" data-platform="GitHub" data-type="Professional Certification" data-expires="">
+            <td data-label="Course">GitHub Foundations Certificate</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">GitHub</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-05-18</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/94f4f4dd-00a8-4d5e-a179-45f94c5ef785/linked_in?t=swhg11" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-03" data-hours="3.0" data-platform="GitHub" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate GitHub Concepts</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">GitHub</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-05-03</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20GitHub%20Concepts.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-22" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="2025-03-22">
+            <td data-label="Course">Introduction to PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-03-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-17" data-hours="" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification" data-expires="2028-03-17">
+            <td data-label="Course">AWS Certified Developer - Associate (DVA-C02)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">Amazon Web Services Training and Certification</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-03-17</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/c90e1b8d-a98d-41f7-9084-724fbf3660bd/linked_in_profile" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-01" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Git</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-03-01</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Git.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-02-07" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Git</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-02-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Git.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-02-02" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Docker</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-02-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Docker.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-01-25" data-hours="42.1" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Certified Developer – Associate (DVA-C02) - Preparation Course</td>
+            <td data-label="Hours">42.1</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-01-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru-AWS%20Certified%20Developer%20-%20Associate.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-12-16" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Understanding Modern Data Architecture</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-12-16</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Modern%20Data%20Architecture.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-19" data-hours="1.5" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Terraform Quickstart</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Terraform_Quickstart.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-08" data-hours="3.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Kubernetes</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-08</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction_to_Kubernetes.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-01" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Data Quality</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-01</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Quality.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-05-07" data-hours="3.0" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">Firebase with Firebase Admin SDK</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-05-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Python%20Firebase%20with%20Firebase%20Admin%20SDK.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-04-19" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to MongoDB in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-04-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20MongoDB%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-03-27" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Testing in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-03-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Testing%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-03-11" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Docker</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-03-11</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Docker.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-01-18" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Object-Oriented Programming in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-01-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Object-Oriented%20Programming%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-01-06" data-hours="2.0" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Hands-On Chaos Engineering with AWS Fault Injection Simulator</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-01-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_View_Hands-On_Chaos_Engineering_with_AWS_Fault_Injection_Simulator.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-11-20" data-hours="" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification" data-expires="2028-03-17">
+            <td data-label="Course">AWS Certified Cloud Practitioner (CLF-C01)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">Amazon Web Services Training and Certification</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2023-11-20</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/e84a8faf-0385-4c17-b24e-f8caa5ff1e88/linked_in_profile" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-11-02" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Python3</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-11-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Intermediate_Python3.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-15" data-hours="16.2" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Certified Cloud Practitioner (CLF-C01) - Preparation Course</td>
+            <td data-label="Hours">16.2</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloud_guru_aws_practitioner.webp" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-09" data-hours="2.6" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Hadoop Quick Start</td>
+            <td data-label="Hours">2.6</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Hadoop_Quick_Start.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-09" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon EMR Getting Started</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Amazon%20EMR%20Getting%20Started.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-08-07" data-hours="4.5" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">Hands-on with Amazon Redshift</td>
+            <td data-label="Hours">4.5</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-08-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Hands-on%20with%20Amazon%20Redshift.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-06-25" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Feature Engineering with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-06-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Feature%20Engineering%20with%20PySpark.pdf%20" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-04-07" data-hours="1.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to ChatGPT</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-04-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_chatgpt.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-24" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Joining Data in SQL</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-24</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Joining%20Data%20in%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-12" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate SQL</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-12</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-06" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to AWS Boto in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AWS%20Boto%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-12-12" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Big Data with PySpark</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-12-12</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Introduction%20to%20Big%20Data%20with%20PySpark.png" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-11-15" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Cleaning Data with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-11-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Cleaning%20Data%20with%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-20" data-hours="7.5" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Lambda - A Practical Guide</td>
+            <td data-label="Hours">7.5</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_AWS%20Lambda%20-%20A%20Practical%20Guide.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-14" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Getting Started with AWS Glue</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-14</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Glue.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-13" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Big Data Fundamentals with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-13</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Big%20Data%20Fundamentals%20with%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-09-17" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to SQL Server</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-09-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20SQL%20Server.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-08-13" data-hours="2.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Lambda Foundations </td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-08-13</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Lambda.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-06-23" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Foundations of Probability in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-06-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Foundations%20of%20Probability%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-05-05" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Scala</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-05-05</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Scala.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-04-20" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Pyspark</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-04-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction%20to%20pyspark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-04-18" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Creating PostgreSQL Databases</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-04-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Creating%20PostgreSQL%20Databases.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-03-04" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Airflow in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-03-04</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Airflow%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-03-03" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Relational Databases in SQL</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-03-03</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Relational%20Databases%20in%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-26" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Data Engineering</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-26</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Engineering.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-25" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Understanding Cloud Computing</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Cloud%20Computing.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-24" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Writing Efficient Code with Pandas</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-24</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Code%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-22" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Bash Scripting</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Bash%20Scripting.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-20" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Data Processing in Shell</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Data%20Processing%20in%20Shell.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-19" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to  Shell</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20%20Shell.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-15" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Regular Expressions in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Regular%20Expressions%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-11" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Writing Efficient Python Code</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-11</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Python%20Code.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-23" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Python Data Science Toolbox (Part 2)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Python%20Data%20Science%20Toolbox%20%28Part%202%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-23" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Power BI</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Power%20BI.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-22" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Streamlined Data Ingestion with Pandas</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Streamlined%20Data%20Ingestion%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-12-31" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Exploratory Data Analysis in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-12-31</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Exploratory%20Data%20Analysis%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-10-10" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn the Basics of Regular Expressions</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-10-10</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Basics%20of%20Regular%20Expressions.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-09-06" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">How to Clean Data with Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-09-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_How%20to%20Clean%20Data%20with%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-27" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Bash Scripting</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Bash%20Scripting.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-22" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Statistics with NumPy</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Statistics%20with%20NumPy.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-17" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn the Command Line</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Command%20Line.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-07-16" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn SQL Course</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-07-16</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20SQL%20Course.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-04-14" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Python 3</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-04-14</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Python3.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-02-10" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Data Analysis with Pandas</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-02-10</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Data%20Analysis%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+            </tbody>
+        </table>
+        <div class="empty" id="emptyState">No results match your filters.</div>
+
+        <footer class="page-foot">
+            Published at <a href="https://roberto.levav.it/accomplishments.html">roberto.levav.it/accomplishments.html</a>
+        </footer>
+    </div>
+</main>
+<footer class="site-footer">
+  <p>Roberto Moreira Diniz &middot; Brasília, Brazil</p>
+  <ul class="site-footer__links">
+    <li><a href="mailto:contato@levav.it">contato@levav.it</a></li>
+    <li><a href="https://www.linkedin.com/in/s33ding/">LinkedIn</a></li>
+    <li><a href="https://github.com/s33ding">GitHub</a></li>
+    <li>Built on AWS. Source: <a href="https://github.com/s33ding/my_resume">my_resume</a></li>
+  </ul>
+</footer>
+
+<script>
+function isLight() { return document.documentElement.getAttribute("data-theme") === "light"; }
+function setThemeUI() {
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  if (!icon || !label) return;
+  icon.textContent = isLight() ? "\u263E" : "\u2600";
+  label.textContent = isLight() ? label.dataset.dark : label.dataset.light;
+}
+function toggleTheme() {
+  var next = isLight() ? "dark" : "light";
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  if (next === "light") document.documentElement.setAttribute("data-theme", "light");
+  else document.documentElement.removeAttribute("data-theme");
+  setThemeUI();
+}
+setThemeUI();
+</script>
 
     <script>
-        function updateStatistics() {
-            var table = document.getElementById("data-table");
-            var tr = table.getElementsByTagName("tr");
-            var totalCourses = 0;
-            var totalHours = 0;
+        var table = document.getElementById("data-table");
 
-            for (var i = 1; i < tr.length; i++) {
+        function updateStatistics() {
+            var tr = table.tBodies[0].getElementsByTagName("tr");
+            var totalCourses = 0, totalHours = 0;
+            var platforms = {};
+            for (var i = 0; i < tr.length; i++) {
                 if (tr[i].style.display !== "none") {
                     totalCourses++;
-                    var hours = parseFloat(tr[i].getAttribute("data-hours")) || 0;
-                    totalHours += hours;
+                    totalHours += parseFloat(tr[i].getAttribute("data-hours")) || 0;
+                    var p = (tr[i].getAttribute("data-platform") || "").trim();
+                    if (p) platforms[p] = true;
                 }
             }
             document.getElementById("totalCourses").innerText = totalCourses;
             document.getElementById("totalHours").innerText = totalHours.toFixed(1);
+            document.getElementById("totalPlatforms").innerText = Object.keys(platforms).length;
+            document.getElementById("emptyState").style.display = totalCourses === 0 ? "block" : "none";
         }
 
         function filterData() {
+            var search = document.getElementById("search").value.toLowerCase();
             var yearFilter = document.getElementById("yearFilter").value;
             var platformFilter = document.getElementById("platformFilter").value.toLowerCase();
             var typeFilter = document.getElementById("typeFilter").value.toLowerCase();
-            var table = document.getElementById("data-table");
-            var tr = table.getElementsByTagName("tr");
+            var tr = table.tBodies[0].getElementsByTagName("tr");
 
-            for (var i = 1; i < tr.length; i++) {
+            for (var i = 0; i < tr.length; i++) {
+                var name = tr[i].cells[0].textContent || "";
                 var rowYear = tr[i].getAttribute("data-year");
-                var rowPlatform = tr[i].getAttribute("data-platform").toLowerCase();
-                var rowType = tr[i].getAttribute("data-type").toLowerCase();
+                var rowPlatform = (tr[i].getAttribute("data-platform") || "").toLowerCase();
+                var rowType = (tr[i].getAttribute("data-type") || "").toLowerCase();
 
-                if ((yearFilter === "" || rowYear === yearFilter) &&
+                var match = name.toLowerCase().indexOf(search) > -1 &&
+                    (yearFilter === "" || rowYear === yearFilter) &&
                     (platformFilter === "" || rowPlatform === platformFilter) &&
-                    (typeFilter === "" || rowType === typeFilter)) {
-                    tr[i].style.display = "";
-                } else {
-                    tr[i].style.display = "none";
-                }
-            }
-            updateStatistics();
-        }
-
-        function filterTable() {
-            var input = document.getElementById("search");
-            var filter = input.value.toLowerCase();
-            var table = document.getElementById("data-table");
-            var tr = table.getElementsByTagName("tr");
-
-            for (var i = 1; i < tr.length; i++) {
-                var td = tr[i].getElementsByTagName("td")[0]; 
-                if (td) {
-                    var txtValue = td.textContent || td.innerText;
-                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                        tr[i].style.display = "";
-                    } else {
-                        tr[i].style.display = "none";
-                    }
-                }
+                    (typeFilter === "" || rowType === typeFilter);
+                tr[i].style.display = match ? "" : "none";
             }
             updateStatistics();
         }
 
         function sortTable(n, type) {
-            var table = document.getElementById("data-table");
-            var rows = Array.from(table.rows).slice(1);
-            var ascending = table.getAttribute("data-sort-dir") !== "asc";
+            var rows = Array.from(table.tBodies[0].rows);
+            var ascending = table.getAttribute("data-sort-col") != n || table.getAttribute("data-sort-dir") !== "asc";
+            table.setAttribute("data-sort-col", n);
             table.setAttribute("data-sort-dir", ascending ? "asc" : "desc");
-
-            rows.sort((rowA, rowB) => {
-                var cellA = rowA.cells[n].innerText.trim();
-                var cellB = rowB.cells[n].innerText.trim();
-                
-                if (type === "num") {
-                    return ascending ? cellA - cellB : cellB - cellA;
-                } else {
-                    return ascending ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
-                }
+            rows.sort(function(a, b) {
+                var x = a.cells[n].innerText.trim(), y = b.cells[n].innerText.trim();
+                if (type === "num") { return ascending ? (parseFloat(x)||0) - (parseFloat(y)||0) : (parseFloat(y)||0) - (parseFloat(x)||0); }
+                return ascending ? x.localeCompare(y) : y.localeCompare(x);
             });
-
-            rows.forEach(row => table.appendChild(row));
+            rows.forEach(function(r) { table.tBodies[0].appendChild(r); });
         }
 
         window.onload = updateStatistics;

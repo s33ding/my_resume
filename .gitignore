@@ -37,3 +37,32 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal
+.todo.md
+
+# SAM build output (vendored dependencies, 100+ MB)
+backend/.aws-sam/
+
+# local checks (CONTRIBUTING.md)
+.venv/
+.venv-dev/
+.env
+.coverage
+coverage.xml
+.pytest_cache/
+.ruff_cache/
+
+# keys and local credentials
+*.pem
+*.key
+*credentials*.json
+.DS_Store
+
+# Job-tailored resumes reveal where I applied (sensitive): keep local only.
+# Only the two generated base resumes (main.py) are tracked.
+latex/*
+!latex/roberto-resume.tex
+!latex/roberto-resume.pdf
+!latex/roberto-resume-pt-br.tex
+!latex/roberto-resume-pt-br.pdf

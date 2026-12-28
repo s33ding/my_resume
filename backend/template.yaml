@@ -1,0 +1,136 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Backend API for my_resume accomplishments.
+  Serves the courses/certifications stored in the s33ding-accomplishments DynamoDB table.
+
+Parameters:
+  AccomplishmentsTableName:
+    Type: String
+    Default: s33ding-accomplishments
+    Description: Name of the existing DynamoDB table that stores accomplishments.
+  SiteBucketName:
+    Type: String
+    Default: robertomdiniz
+    Description: Static website bucket that serves dash.html.
+  ProgressTableName:
+    Type: String
+    Default: ProgressTracker
+    Description: Existing DynamoDB table shared with s3-progress-logger (PDI progress and Next goals).
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Timeout: 10
+    MemorySize: 128
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        ACCOMPLISHMENTS_TABLE: !Ref AccomplishmentsTableName
+
+Resources:
+  AccomplishmentsApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowMethods: "'GET,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: "'*'"
+
+  GetAccomplishmentsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: s33ding-accomplishments-get
+      CodeUri: src/accomplishments/
+      Handler: app.lambda_handler
+      Description: Returns accomplishments from DynamoDB (all, or one by id).
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref AccomplishmentsTableName
+      Events:
+        ListAccomplishments:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AccomplishmentsApi
+            Path: /accomplishments
+            Method: get
+        GetAccomplishment:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AccomplishmentsApi
+            Path: /accomplishments/{id}
+            Method: get
+
+  GetGoalsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: s33ding-goals-get
+      CodeUri: src/goals/
+      Handler: app.lambda_handler
+      Description: Returns the NextGoal items (with progress history) from ProgressTracker.
+      Environment:
+        Variables:
+          PROGRESS_TABLE: !Ref ProgressTableName
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ProgressTableName
+      Events:
+        ListGoals:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AccomplishmentsApi
+            Path: /goals
+            Method: get
+
+  GithubContributionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: s33ding-github-contributions-sync
+      CodeUri: src/github_contributions/
+      Handler: app.lambda_handler
+      Description: Every 14 days, writes monthly GitHub contribution counts to the site bucket for dash.html.
+      Timeout: 30
+      Environment:
+        Variables:
+          GITHUB_USER: s33ding
+          START_YEAR: "2021"
+          SITE_BUCKET: !Ref SiteBucketName
+          OBJECT_KEY: github-contributions.json
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+                - s3:PutObjectAcl
+              Resource: !Sub "arn:aws:s3:::${SiteBucketName}/github-contributions.json"
+      Events:
+        Every14Days:
+          Type: Schedule
+          Properties:
+            Schedule: rate(14 days)
+            Description: Refresh GitHub contributions for dash.html
+
+  GithubContributionsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${GithubContributionsFunction}"
+      RetentionInDays: 30
+
+Outputs:
+  ApiBaseUrl:
+    Description: Base URL for the accomplishments API
+    Value: !Sub "https://${AccomplishmentsApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  ListAccomplishmentsUrl:
+    Description: Endpoint that lists all accomplishments
+    Value: !Sub "https://${AccomplishmentsApi}.execute-api.${AWS::Region}.amazonaws.com/prod/accomplishments"
+  GoalsUrl:
+    Description: Endpoint that lists the Next goals read by dash.html
+    Value: !Sub "https://${AccomplishmentsApi}.execute-api.${AWS::Region}.amazonaws.com/prod/goals"
+  GetAccomplishmentsFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt GetAccomplishmentsFunction.Arn
+  GithubContributionsFunctionArn:
+    Description: Scheduled GitHub contributions sync Lambda ARN
+    Value: !GetAtt GithubContributionsFunction.Arn

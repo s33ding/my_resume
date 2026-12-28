@@ -1,0 +1,11 @@
+# Owners are asked to review every change to their paths. One maintainer today.
+*                       @s33ding
+
+# Public-facing and security-sensitive: AWS infrastructure, Lambdas, CI, publishing, the data source of the site
+/backend/               @s33ding
+/tf/                    @s33ding
+/.github/               @s33ding
+/portfolio/publish_site.py   @s33ding
+/portfolio/add_certificate.py @s33ding
+/config.py              @s33ding
+/my_certificates/learning_records/ @s33ding

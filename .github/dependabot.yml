@@ -1,0 +1,21 @@
+# Weekly update PRs for the pinned GitHub Actions and the Python requirement files.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /projects/s3-progress-logger
+      - /backend/src/accomplishments
+      - /backend/src/goals
+      - /backend/src/github_contributions
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

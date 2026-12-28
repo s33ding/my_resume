@@ -1,0 +1,2 @@
+# boto3 is provided by the Lambda Python runtime; listed for local testing.
+boto3>=1.34.0

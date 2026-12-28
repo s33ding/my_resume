@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfólio: Roberto Diniz</title>
+<style>
+  @font-face { font-family: "Orbitron"; font-weight: 700; src: url("../../site/media/fonts/orbitron-700.woff2") format("woff2"); }
+  @font-face { font-family: "Rubik"; font-weight: 400 700; src: url("../../site/media/fonts/rubik-400.woff2") format("woff2"); }
+  @font-face { font-family: "Space Mono"; font-weight: 400; src: url("../../site/media/fonts/space-mono-400.woff2") format("woff2"); }
+  @font-face { font-family: "Space Mono"; font-weight: 700; src: url("../../site/media/fonts/space-mono-700.woff2") format("woff2"); }
+
+  /* Levav-IT design tokens (same as site/styles.css) */
+  :root {
+    --surface: #050505; --surface-low: #0c0c0e; --surface-container: #141416; --surface-high: #1c1c1f;
+    --primary: #adc6ff; --container: #4d8eff; --tertiary: #38bdf8;
+    --on: #dce1fb; --on-variant: #c2c6d6; --outline: #8c909f; --ok: #4ade80;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--surface); }
+  body { font-family: "Rubik", "Helvetica Neue", Arial, sans-serif; color: var(--on); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1920px; height: 1080px; padding: 90px 120px 80px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
+           background: radial-gradient(1000px 520px at 88% -12%, rgba(99,102,241,.24), transparent 60%),
+                       radial-gradient(900px 500px at 4% -8%, rgba(45,212,191,.15), transparent 60%), var(--surface); }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::after { content: attr(data-n); position: absolute; right: 120px; bottom: 50px; color: var(--outline); font: 400 22px "Space Mono", monospace; }
+  .slide::before { content: "roberto.levav.it"; position: absolute; left: 120px; bottom: 50px; color: var(--outline); font: 400 22px "Space Mono", monospace; letter-spacing: .08em; }
+  .tag { display: block; color: var(--tertiary); font: 400 24px "Space Mono", monospace; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 22px; }
+  h1 { font: 700 112px "Orbitron", sans-serif; line-height: 1.05; letter-spacing: -.03em; }
+  h2 { font-size: 62px; line-height: 1.12; font-weight: 600; letter-spacing: -.02em; margin-bottom: 52px; }
+  h2::after { content: ""; display: block; width: 320px; height: 2px; margin-top: 24px; border-radius: 2px;
+              background: linear-gradient(90deg, #3cd7ff, #4d8eff, #adc6ff, #4d8eff, #3cd7ff);
+              box-shadow: 0 0 12px rgba(60,215,255,.4), 0 0 30px rgba(77,142,255,.15); }
+  h3 { font-size: 34px; font-weight: 600; color: var(--primary); margin-bottom: 14px; }
+  p, li { font-size: 32px; line-height: 1.5; color: var(--on-variant); }
+  .lead { font-size: 40px; color: var(--on-variant); max-width: 1400px; margin-top: 30px; }
+  ul { list-style: none; }
+  li { padding-left: 42px; position: relative; margin-bottom: 18px; }
+  li::before { content: ""; position: absolute; left: 0; top: 19px; width: 14px; height: 14px; border-radius: 3px; background: var(--container); box-shadow: 0 0 14px rgba(77,142,255,.7); }
+  b, strong { color: #fff; }
+  code { font: 400 .85em "Space Mono", monospace; color: var(--primary); background: var(--surface-high); padding: 2px 10px; border-radius: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .card { background: rgba(20,20,22,.7); border-radius: 8px; padding: 34px 38px; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+  .card p { font-size: 30px; }
+  .warn { background: rgba(56,189,248,.07); }
+  .muted { color: var(--outline); }
+  .ok { color: var(--ok); }
+  table { border-collapse: collapse; width: 100%; font-size: 28px; }
+  th, td { text-align: left; padding: 20px 24px; vertical-align: top; }
+  th { color: var(--tertiary); font: 400 22px "Space Mono", monospace; letter-spacing: .12em; text-transform: uppercase; background: var(--surface-low); }
+  tr:nth-child(even) td { background: var(--surface-container); }
+  td:first-child { color: #fff; font-weight: 600; }
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .cover h1 span { color: #38bdf8; }
+
+  pre.term { background: var(--surface-low); border-radius: 8px; padding: 34px 40px; font: 400 30px/1.5 "Space Mono", monospace; color: var(--on-variant); box-shadow: 0 10px 34px rgba(0,0,0,.4); }
+  pre.term .p { color: var(--outline); } pre.term .g { color: var(--ok); font-weight: 700; }
+  .stat { font: 700 78px "Orbitron", sans-serif; line-height: 1; color: #38bdf8; }
+  .statl { font: 400 24px "Space Mono", monospace; color: var(--on-variant); margin-top: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .colhead { font-size: 32px; font-weight: 600; color: var(--primary); margin-bottom: 18px; }
+  .colhead.ok { color: var(--ok); }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 30px; }
+  .node { background: rgba(20,20,22,.8); border-radius: 8px; padding: 22px 24px; font-size: 26px; line-height: 1.3; text-align: center; min-width: 190px; box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+  .node small { display: block; color: var(--outline); font-size: 21px; margin-top: 6px; }
+  .node img { width: 76px; height: 76px; display: block; margin: 0 auto 10px; }
+  .node.hot { background: rgba(77,142,255,.16); box-shadow: 0 0 0 1px rgba(77,142,255,.45), 0 8px 26px rgba(0,0,0,.35); }
+  .arrow { color: var(--tertiary); font-size: 48px; flex: none; }
+  .stack { display: grid; gap: 16px; }
+  .stack .node { display: flex; align-items: center; gap: 18px; text-align: left; min-width: 400px; padding: 14px 22px; }
+  .stack .node img { margin: 0; width: 58px; height: 58px; flex: none; }
+  .arch { display: grid; grid-template-columns: 200px 70px 230px 70px 250px 70px 270px; align-items: center; row-gap: 40px; margin-top: 20px; justify-content: space-between; }
+  .shot-wide { max-height: 820px; width: auto; max-width: 100%; justify-self: start; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(77,142,255,.14); }
+  .legend { font: 400 22px "Space Mono", monospace; color: var(--outline); margin-top: 18px; }
+
+  a { color: inherit; text-decoration: none; }
+  p.lead a b { color: var(--primary); }
+  /* opening slides */
+  .cover { justify-content: center; }
+  .cover h1 { font: 700 96px/1.08 "Rubik", sans-serif; letter-spacing: -.03em; max-width: 1560px; }
+  .cover h1 em { font-style: normal; color: var(--tertiary); }
+  .cover .lead { max-width: 1500px; }
+  .kpis { display: flex; gap: 22px; margin-top: 64px; }
+  .kpi { background: rgba(20,20,22,.75); border-radius: 8px; padding: 22px 30px; min-width: 250px; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+  .kpi b { display: block; font: 700 54px "Orbitron", sans-serif; color: var(--tertiary); line-height: 1.1; }
+  .kpi span { font: 400 21px "Space Mono", monospace; color: var(--on-variant); text-transform: uppercase; letter-spacing: .06em; }
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: 8px; position: relative; }
+  .step { background: rgba(20,20,22,.8); border-radius: 8px; padding: 34px 28px 36px; min-height: 520px; box-shadow: 0 10px 34px rgba(0,0,0,.35); position: relative; }
+  .step .n { font: 400 24px "Space Mono", monospace; color: var(--tertiary); letter-spacing: .12em; }
+  .step h3 { font-size: 48px; margin: 10px 0 18px; color: #fff; }
+  .step p { font-size: 29px; line-height: 1.4; }
+  .step .impl { margin-top: 26px; font: 400 22px "Space Mono", monospace; color: var(--primary); line-height: 1.5; }
+  .step:not(:last-child)::after { content: "\2192"; position: absolute; right: -21px; top: 50%; color: var(--tertiary); font-size: 34px; z-index: 2; }
+  .back { margin-top: 40px; font: 400 28px "Space Mono", monospace; color: var(--outline); text-align: center; letter-spacing: .04em; }
+  .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .pain .big { font: 700 84px "Orbitron", sans-serif; color: var(--tertiary); line-height: 1; }
+  .pain h3 { margin: 16px 0 10px; color: #fff; }
+  .pain p { font-size: 30px; }
+  .vs { font: 400 24px "Space Mono", monospace; color: var(--outline); margin-top: 8px; }
+  td.old { color: var(--outline); } td.new { color: #fff; }
+</style>
+</head>
+<body>
+
+<section class="slide cover" data-n="1">
+  <div class="tag">my_resume · idea, architecture, impact</div>
+  <h1>A personal system to <em>plan</em>, <em>record</em> and <em>see</em> my own development</h1>
+  <p class="lead">Courses, goals, repositories and focus in one place, with data I can verify.</p>
+  <div class="kpis">
+    <div class="kpi"><b>80</b><span>courses organized</span></div>
+    <div class="kpi"><b>193</b><span>progress records</span></div>
+    <div class="kpi"><b>7</b><span>goals tracked</span></div>
+  </div>
+</section>
+
+<section class="slide " data-n="2">
+  <div class="tag">My view of the PDI</div>
+  <h2>A development plan is not a course list. It is a cycle I can see.</h2>
+  <div class="loop">
+    <div class="step"><div class="n">01</div><h3>Plan</h3><p>Pick the next goals.</p><div class="impl">goals with link and progress %</div></div>
+    <div class="step"><div class="n">02</div><h3>Do</h3><p>Study, build, ship.</p><div class="impl">courses and repositories</div></div>
+    <div class="step"><div class="n">03</div><h3>Record</h3><p>Log each step.</p><div class="impl">one command, four places</div></div>
+    <div class="step"><div class="n">04</div><h3>Observe</h3><p>See where energy goes.</p><div class="impl">dashboard: GitHub, university, courses</div></div>
+    <div class="step"><div class="n">05</div><h3>Adjust</h3><p>Change the plan.</p><div class="impl">new goals, shortcuts</div></div>
+  </div>
+  <p class="back">and the cycle starts again, with the data from the last one</p>
+</section>
+
+<section class="slide " data-n="3">
+  <div class="tag">Why it exists</div>
+  <h2>My focus moved from courses to building, and I want to see it as it happens</h2>
+  <div class="pains">
+    <div class="card pain"><div class="big">4</div><h3>Places per course</h3><p>PDF, sheet, table, public page. By hand, they drift apart.</p></div>
+    <div class="card pain"><div class="big">4,778</div><h3>Private contributions in 2026</h3><p>Against 90 in all of 2025. My energy moved to building.</p></div>
+    <div class="card pain"><div class="big">2×</div><h3>Languages and versions</h3><p>English, Portuguese, and one version per opportunity. All by hand.</p></div>
+  </div>
+</section>
+
+<section class="slide " data-n="4">
+  <div class="tag">Architecture</div>
+  <h2>Static site plus a read-only API: simple, cheap, easy to roll back</h2>
+  <div class="arch">
+    <div class="node">Visitor<small>browser</small></div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/cloudfront.svg" alt="">CloudFront<small>HTTPS, cache</small></div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/s3.svg" alt="">Amazon S3<small>HTML and PDFs</small></div><div></div><div></div>
+    <div></div><div class="arrow" style="transform:rotate(90deg)">→</div><div></div><div></div><div></div><div></div><div></div>
+    <div class="node">/goals and<br>/accomplishments</div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/api-gateway.svg" alt="">API Gateway<small>GET only</small></div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/lambda.svg" alt="">AWS Lambda<small>courses, goals</small></div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/dynamodb.svg" alt="">DynamoDB<small>courses, progress</small></div>
+  </div>
+  <p class="legend">Only items flagged as goals are public.</p>
+</section>
+
+<section class="slide " data-n="5">
+  <div class="tag">One source of truth</div>
+  <h2>One command updates four places. DynamoDB wins.</h2>
+  <div class="flow">
+    <div class="node">Certificate<small>PDF</small></div><div class="arrow">→</div>
+    <div class="node hot">add_certificate<small>one command</small></div><div class="arrow">→</div>
+    <div class="stack">
+      <div class="node"><img src="img/aws/s3.svg" alt="">Amazon S3 · proof PDF</div>
+      <div class="node"><span style="font-size:44px;width:58px;flex:none">📄</span>CSV in git · readable copy</div>
+      <div class="node hot"><img src="img/aws/dynamodb.svg" alt="">DynamoDB · source of truth</div>
+    </div><div class="arrow">→</div>
+    <div class="node">publish_site<small>static pages</small></div><div class="arrow">→</div>
+    <div class="node"><img src="img/aws/cloudfront.svg" alt="">CloudFront<small>live site</small></div>
+  </div>
+  <pre class="term" style="margin-top:44px"><span class="p">$</span> python3 -m portfolio.verify_sync
+CSV: 80 courses, DynamoDB: 80 items   <span class="g">in sync</span></pre>
+</section>
+
+<section class="slide " data-n="6">
+  <div class="tag">Agents</div>
+  <h2>Agents do the repetitive work, inside rules I wrote</h2>
+  <div class="grid2" style="gap:36px">
+    <div class="card"><h3>Skills</h3>
+      <ul><li>add a course in four places</li><li>log goals and progress</li><li>write the dashboard analysis</li></ul></div>
+    <div class="card"><h3>Rules</h3>
+      <ul><li>Never invent: gaps are listed</li><li>Same AWS profile, always</li><li>Every number is checked</li></ul></div>
+  </div>
+</section>
+
+<section class="slide " data-n="7">
+  <div class="tag">Impact · energy</div>
+  <div class="grid2" style="grid-template-columns: 1fr 520px; align-items:center; gap:48px">
+    <a href="https://roberto.levav.it/dash.html#comboSection"><img class="shot-wide" src="img/shot-dash-analysis.png" alt="Activity analysis"></a>
+    <div><h2 style="font-size:50px">I can now see where my energy goes</h2><ul><li>GitHub, university and courses on one chart.</li><li>2026: 4,778 private contributions, 90 in 2025.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide " data-n="8">
+  <div class="tag">Impact · goals</div>
+  <div class="grid2" style="grid-template-columns: 1fr 520px; align-items:center; gap:48px">
+    <a href="https://roberto.levav.it/dash.html#goalsSection"><img class="shot-wide" src="img/shot-dash-goals.png" alt="Goals"></a>
+    <div><h2 style="font-size:50px">Priority goals I can follow closely</h2><ul><li>My priority goals first, with their own progress cards.</li><li>Every goal keeps its history.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-n="9">
+  <div class="tag">Impact · certifications</div>
+  <div class="grid2" style="grid-template-columns: 1fr 520px; align-items:center; gap:48px">
+    <a href="https://roberto.levav.it/dash.html#certExpirySection"><img class="shot-wide" src="img/shot-dash-certs.png" alt="Certifications and expiry"></a>
+    <div><h2 style="font-size:50px">Certifications I can filter and keep current</h2><ul><li>Filter by status: valid, expiring soon, expired.</li><li>Soonest expiry first, with the exact date.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide " data-n="10">
+  <div class="tag">Impact · before and after</div>
+  <h2>From manual work to a system I can trust</h2>
+  <table>
+    <tr><th></th><th>Manual</th><th>Automated</th></tr>
+    <tr><td>Add a course</td><td class="old">Edit four places by hand</td><td class="new">One command</td></tr>
+    <tr><td>Is everything equal?</td><td class="old">Visual check</td><td class="new">80 and 80, verified</td></tr>
+    <tr><td>Where is my focus?</td><td class="old">Intuition</td><td class="new">A chart with checked numbers</td></tr>
+    <tr><td>Trust the changes</td><td class="old">Ad hoc checks</td><td class="new">92 tests, 76% coverage</td></tr>
+  </table>
+</section>
+
+<section class="slide " data-n="11">
+  <div class="tag">Next steps</div>
+  <div class="grid2" style="grid-template-columns: 1fr 420px; align-items:center; gap:90px">
+    <div>
+      <h2>Where it goes next</h2>
+      <ul>
+        <li>End-to-end checks on the live pages.</li>
+        <li>More projects under <code>projects/</code>.</li>
+        <li>Write-ups of the architecture decisions.</li>
+      </ul>
+      <p class="lead" style="font-size:30px"><a href="https://roberto.levav.it"><b>roberto.levav.it</b></a> · <a href="https://github.com/s33ding/my_resume"><b>github.com/s33ding/my_resume</b></a></p>
+    </div>
+    <a href="https://roberto.levav.it"><img src="img/qr.png" alt="QR code of the site" style="width:420px; background:#fff; padding:24px; border-radius:20px"></a>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "my-resume-backend"
+
+[default.deploy.parameters]
+stack_name = "my-resume-backend"
+region = "us-east-1"
+profile = "s33ding"
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+
+[default.build.parameters]
+cached = true
+
+[default.sync.parameters]
+watch = true

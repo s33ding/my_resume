@@ -1,0 +1,20 @@
+{
+ "headline": "GitHub activity moved to private repositories in 2026: 4,778 private contributions through November 2026, up from 90 in all of 2025.",
+ "findings": [
+  "The five busiest GitHub months are all in 2026, led by May (1,402 contributions) and July (1,023). The jump starts in April 2026, with 617 private contributions.",
+  "Public GitHub contributions and PDI updates have a moderate Pearson correlation of 0.53. Both series sit mostly in the same recent window (PDI tracking started in July 2025), so the link may be coincidental.",
+  "IESB subject-months vary by year without a steady trend: 60 in 2021, 45 in 2022 and 2023, 30 in 2024, 60 in 2025 and 21 so far in 2026.",
+  "Course completions peaked in 2022 with 24, and the busiest single month was February 2022 with 8. Only 5 are recorded in 2026.",
+  "Private GitHub contributions are weakly negatively correlated with courses completed (Pearson -0.24) and IESB subjects (-0.25). Months heavy on private work tend to have less formal study, but correlation does not show cause.",
+  "Lagged correlations between courses and total GitHub activity are slightly negative in both directions (-0.13 and -0.23), so there is no sign that finishing a course leads to a coding burst, or the reverse."
+ ],
+ "caveats": [
+  "November 2026 covers only the first 14 days, so it undercounts every series.",
+  "Some small courses are grouped into one entry, so recent course counts are slightly low.",
+  "PDI tracking began in July 2025 (14 months with data out of 71), so correlations involving PDI updates rest on a short window."
+ ],
+ "model": "Claude Opus 4.6 (Amazon Bedrock, IESB account)",
+ "data_through": "2026-11-14",
+ "generated": "2026-11-14",
+ "reviewed": "Numbers checked against the data; two errors in the model output were corrected (IESB trend, PDI month count)."
+}

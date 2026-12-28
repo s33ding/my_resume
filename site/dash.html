@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Diniz — Dashboard</title>
+<meta name="description" content="Learning and activity dashboard of Roberto Moreira Diniz.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://roberto.levav.it/dash.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='56' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2338bdf8'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="media/fonts/rubik-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="navbar__inner">
+    <a class="navbar__brand" href="index.html">Roberto <span>Diniz</span></a>
+    <ul class="navbar__links"><li><a class="navbar__link" href="index.html">Resume</a></li><li><a class="navbar__link" href="accomplishments.html">Courses</a></li><li><a class="navbar__link navbar__link--active" href="dash.html" aria-current="page">Dashboard</a></li></ul>
+    <div class="navbar__tools">
+      
+      <button class="chip-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch between dark and light theme">
+        <span id="themeIcon" aria-hidden="true">&#9728;</span>
+        <span id="themeLabel" data-light="Light" data-dark="Dark">Light</span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="page">
+    <div class="wrap">
+        <header class="page-head">
+            <p class="section__label">Courses &amp; certifications</p>
+            <h1>Dashboard</h1>
+            <p>Hours, activity and next goals. Roberto Moreira Diniz.</p>
+            <div class="section__divider"></div>
+        </header>
+
+        <div class="stats">
+            <div><strong id="totalCourses">0</strong> Entries</div>
+            <div><strong id="totalHours">0</strong> Total Hours</div>
+            <div><strong id="totalPlatforms">0</strong> Platforms</div>
+        </div>
+
+        <section class="gh" id="academicSection">
+            <h2>Academic performance</h2>
+            <div class="gh-cards"><div class="gh-card"><div class="num">8.73</div><div class="lbl">Average (0-10)</div></div><div class="gh-card"><div class="num">55</div><div class="lbl">Subjects</div></div><div class="gh-card"><div class="num">22</div><div class="lbl">SS · superior (9.0-10.0)</div></div><div class="gh-card"><div class="num">14</div><div class="lbl">MS · upper medium (7.0-8.9)</div></div><div class="gh-card"><div class="num">18</div><div class="lbl">MM · medium (5.0-6.9)</div></div><div class="gh-card"><div class="num">1</div><div class="lbl">Dispensed</div></div></div>
+            <p class="report-hint">Ciência de Dados e Inteligência Artificial, Centro Universitário IESB. Completed in 2026/2.
+            Official declaration of 2026-12-25, validated by
+            <a href="https://iesb.alunodigital.com.br/ValidarDocumento.aspx" target="_blank" rel="noopener">IESB</a>.
+            Verification code on request.</p>
+        </section>
+
+        <section class="gh" id="comboSection" style="display:none;">
+            <h2>Activity Correlation — GitHub vs IESB vs Courses</h2>
+            <div class="gh-chart">
+                <h3>Monthly: GitHub contributions (public + private) · IESB subjects (approved + in progress) · courses completed</h3>
+                <div class="chart-box" style="height:300px;"><canvas id="chartCombo"></canvas></div>
+            </div>
+            <div class="analysis">
+                <h3>What the data shows</h3>
+                <p class="analysis-head">GitHub activity moved to private repositories in 2026: 4,778 private contributions through November 2026, up from 90 in all of 2025.</p>
+                <ul><li>The five busiest GitHub months are all in 2026, led by May (1,402 contributions) and July (1,023). The jump starts in April 2026, with 617 private contributions.</li><li>Public GitHub contributions and PDI updates have a moderate Pearson correlation of 0.53. Both series sit mostly in the same recent window (PDI tracking started in July 2025), so the link may be coincidental.</li><li>IESB subject-months vary by year without a steady trend: 60 in 2021, 45 in 2022 and 2023, 30 in 2024, 60 in 2025 and 21 so far in 2026.</li><li>Course completions peaked in 2022 with 24, and the busiest single month was February 2022 with 8. Only 5 are recorded in 2026.</li><li>Private GitHub contributions are weakly negatively correlated with courses completed (Pearson -0.24) and IESB subjects (-0.25). Months heavy on private work tend to have less formal study, but correlation does not show cause.</li><li>Lagged correlations between courses and total GitHub activity are slightly negative in both directions (-0.13 and -0.23), so there is no sign that finishing a course leads to a coding burst, or the reverse.</li></ul>
+                <p class="analysis-sub">Limits</p>
+                <ul class="analysis-caveats"><li>November 2026 covers only the first 14 days, so it undercounts every series.</li><li>Some small courses are grouped into one entry, so recent course counts are slightly low.</li><li>PDI tracking began in July 2025 (14 months with data out of 71), so correlations involving PDI updates rest on a short window.</li></ul>
+                <p class="analysis-meta">Written by Claude Opus 4.6 (Amazon Bedrock, IESB account), data through 2026-11-14. Numbers checked against the data; two errors in the model output were corrected (IESB trend, PDI month count).</p>
+            </div>
+        </section>
+
+        <section class="growth">
+            <div class="growth-card">
+                <div class="lbl">This year vs last year</div>
+                <div class="pct flat" id="yoyPct">—</div>
+                <div class="sub" id="yoySub">entries</div>
+            </div>
+            <div class="growth-card">
+                <div class="lbl">This month vs last month</div>
+                <div class="pct flat" id="momPct">—</div>
+                <div class="sub" id="momSub">entries</div>
+            </div>
+            <div class="growth-card">
+                <div class="lbl">Active Certifications</div>
+                <div class="pct flat" id="certTotal">0</div>
+                <div class="sub" id="certSub">professional certs</div>
+            </div>
+            <div class="growth-card">
+                <div class="lbl">Average per year</div>
+                <div class="pct flat" id="avgYear">0</div>
+                <div class="sub" id="avgSub">entries / active year</div>
+            </div>
+        </section>
+
+        <section class="cert-expiry" id="certExpirySection">
+            <h2>Certifications and expiry</h2>
+            <p class="section-note">Filter by status and see when each one expires. Soonest first.</p>
+            <div class="cert-tools">
+                <label for="certFilter">Show</label>
+                <select id="certFilter" onchange="renderCerts()">
+                    <option value="all">All certifications</option>
+                    <option value="soon">Expiring within 12 months</option>
+                    <option value="ok">Valid for more than 12 months</option>
+                    <option value="expired">Expired</option>
+                    <option value="none">No expiry</option>
+                </select>
+                <span class="report-hint" id="certCount"></span>
+            </div>
+            <table class="cert-table" id="certExpiryTable">
+                <thead>
+                    <tr><th>Certification</th><th>Valid until</th><th>Status</th></tr>
+                </thead>
+                <tbody id="certExpiryBody"></tbody>
+            </table>
+        </section>
+
+        <section class="goals" id="goalsSection" style="display:none;">
+            <h2>Next goals</h2>
+            <p>Courses I am taking next, with the latest progress logged. Priorities first.</p>
+            <div class="spotlight" id="goalsSpotlight"></div>
+            <table class="cert-table">
+                <thead>
+                    <tr><th>Goal</th><th>Progress</th><th>Updated</th></tr>
+                </thead>
+                <tbody id="goalsBody"></tbody>
+            </table>
+            <div class="chart-card" style="margin-top:16px;">
+                <h3>Progress over time (%)</h3>
+                <div class="chart-box"><canvas id="chartGoals"></canvas></div>
+            </div>
+        </section>
+
+        <section class="charts">
+            <div class="chart-card">
+                <h3>Cumulative Entries Over Time</h3>
+                <div class="chart-box"><canvas id="chartCumulative"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Entries per Month</h3>
+                <div class="chart-box"><canvas id="chartMonthly"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Courses vs Certifications per Year</h3>
+                <div class="chart-box"><canvas id="chartCertYear"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Certifications per Year</h3>
+                <div class="chart-box"><canvas id="chartCertOnly"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Entries per Year</h3>
+                <div class="chart-box"><canvas id="chartYear"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Hours per Year</h3>
+                <div class="chart-box"><canvas id="chartHours"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>By Platform</h3>
+                <div class="chart-box"><canvas id="chartPlatform"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>By Type</h3>
+                <div class="chart-box"><canvas id="chartType"></canvas></div>
+            </div>
+        </section>
+
+        <div class="report-bar">
+            <button type="button" class="dl-btn" onclick="downloadReport()">⬇ Download report (CSV)</button>
+            <span class="report-hint" id="reportHint"></span>
+        </div>
+
+        <!-- Data source of the charts and of the CSV report. The visible list is accomplishments.html. -->
+        <table id="data-table" hidden aria-hidden="true">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Hours</th>
+                    <th>Platform</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Certificate</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr data-year="2026" data-date="2026-12-28" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Model Validation in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-12-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Model%20Validation%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-11-29" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Supervised Learning with scikit-learn</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-11-29</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Supervised%20Learning%20with%20scikit-learn.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-11-02" data-hours="2.5" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Kiro: From Basics to Advanced Features</td>
+            <td data-label="Hours">2.5</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-11-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/aws_Kiro%20-%20From%20Basics%20to%20Advanced%20Features.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-03-27" data-hours="0.2" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Developing LLMs on Amazon Bedrock</td>
+            <td data-label="Hours">0.2</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-03-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Developing%20LLMs%20on%20Amazon%20Bedrock.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-31" data-hours="1.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Apache Iceberg (3 courses)</td>
+            <td data-label="Hours">1.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-31</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Apache%20Iceberg%20%283%20courses%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-18" data-hours="1.3" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Mastering the Command Line Interface (CLI)</td>
+            <td data-label="Hours">1.3</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_mastering_the_command_line_interface_CLI.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2026" data-date="2026-01-07" data-hours="3.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon Athena Deep Dive</td>
+            <td data-label="Hours">3.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2026-01-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Amazon%20Athena%20Deep%20Dive.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-12-17" data-hours="0.4" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Change Data Capture (CDC) Pipelines with AWS</td>
+            <td data-label="Hours">0.4</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-12-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Change%20Data%20Capture%20%28CDC%29%20Pipelines%20with%20AWS.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-12-07" data-hours="4.22" data-platform="KodeKloud" data-type="Course" data-expires="">
+            <td data-label="Course">Event Streaming with Kafka</td>
+            <td data-label="Hours">4.22</td>
+            <td data-label="Platform">KodeKloud</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-12-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.us-east-1.amazonaws.com/accomplishments/kodekloud-Event_Streaming_with_Kafka.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-10-09" data-hours="0.6" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Deploy Serverless Functions Using AWS
+SAM</td>
+            <td data-label="Hours">0.6</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-10-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Deploy%20Serverless%20Functions%20Using%20AWS.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-10-02" data-hours="1.2" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon SageMaker (4 courses)</td>
+            <td data-label="Hours">1.2</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-10-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Amazon%20SageMaker%20%284%20courses%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-09-30" data-hours="7.5" data-platform="TryHackMe" data-type="Course" data-expires="">
+            <td data-label="Course">Pre Security</td>
+            <td data-label="Hours">7.5</td>
+            <td data-label="Platform">TryHackMe</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-09-30</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/thm_pre_security.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-08-27" data-hours="1.5" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Agile Fundamentals</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-08-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Agile%20Fundamentals.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-08-06" data-hours="1.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">LLMOps Concepts</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-08-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_LLMOps.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-31" data-hours="" data-platform="The Linux Foundation" data-type="Professional Certification" data-expires="2027-08-01">
+            <td data-label="Course">KCNA: Kubernetes and Cloud Native Associate Certification Exam</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">The Linux Foundation</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-07-31</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/c7f64b7f-6389-491a-8358-7738ddf68deb/linked_in?t=t0a4qz" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-28" data-hours="7.0" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Kubernetes and Cloud Native Associate (KCNA) - Preparation Training Course</td>
+            <td data-label="Hours">7.0</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_kcna.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-28" data-hours="0.3" data-platform="Pluralsight" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Amazon Q</td>
+            <td data-label="Hours">0.3</td>
+            <td data-label="Platform">Pluralsight</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-28</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/plural_sight_Introduction%20to%20Amazon%20Q.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-07-25" data-hours="1.5" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to AI Agents</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-07-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AI%20Agents.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-23" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Apache Kafka</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-05-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_kafka.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-18" data-hours="" data-platform="GitHub" data-type="Professional Certification" data-expires="">
+            <td data-label="Course">GitHub Foundations Certificate</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">GitHub</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-05-18</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/94f4f4dd-00a8-4d5e-a179-45f94c5ef785/linked_in?t=swhg11" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-05-03" data-hours="3.0" data-platform="GitHub" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate GitHub Concepts</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">GitHub</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-05-03</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20GitHub%20Concepts.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-22" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="2025-03-22">
+            <td data-label="Course">Introduction to PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-03-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-17" data-hours="" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification" data-expires="2028-03-17">
+            <td data-label="Course">AWS Certified Developer - Associate (DVA-C02)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">Amazon Web Services Training and Certification</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2025-03-17</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/c90e1b8d-a98d-41f7-9084-724fbf3660bd/linked_in_profile" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-03-01" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Git</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-03-01</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Git.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-02-07" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Git</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-02-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Git.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-02-02" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Docker</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-02-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20Docker.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2025" data-date="2025-01-25" data-hours="42.1" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Certified Developer – Associate (DVA-C02) - Preparation Course</td>
+            <td data-label="Hours">42.1</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2025-01-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru-AWS%20Certified%20Developer%20-%20Associate.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-12-16" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Understanding Modern Data Architecture</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-12-16</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Modern%20Data%20Architecture.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-19" data-hours="1.5" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Terraform Quickstart</td>
+            <td data-label="Hours">1.5</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Terraform_Quickstart.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-08" data-hours="3.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Kubernetes</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-08</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction_to_Kubernetes.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-08-01" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Data Quality</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-08-01</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Quality.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-05-07" data-hours="3.0" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">Firebase with Firebase Admin SDK</td>
+            <td data-label="Hours">3.0</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-05-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Python%20Firebase%20with%20Firebase%20Admin%20SDK.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-04-19" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to MongoDB in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-04-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20MongoDB%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-03-27" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Testing in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-03-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Testing%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-03-11" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Docker</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-03-11</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Docker.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-01-18" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Object-Oriented Programming in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-01-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Object-Oriented%20Programming%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2024" data-date="2024-01-06" data-hours="2.0" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Hands-On Chaos Engineering with AWS Fault Injection Simulator</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2024-01-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_View_Hands-On_Chaos_Engineering_with_AWS_Fault_Injection_Simulator.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-11-20" data-hours="" data-platform="Amazon Web Services Training and Certification" data-type="Professional Certification" data-expires="2028-03-17">
+            <td data-label="Course">AWS Certified Cloud Practitioner (CLF-C01)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">Amazon Web Services Training and Certification</td>
+            <td data-label="Type">Professional Certification</td>
+            <td data-label="Date">2023-11-20</td>
+            <td data-label="Certificate"><a href="https://www.credly.com/badges/e84a8faf-0385-4c17-b24e-f8caa5ff1e88/linked_in_profile" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-11-02" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate Python3</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-11-02</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Intermediate_Python3.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-15" data-hours="16.2" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Certified Cloud Practitioner (CLF-C01) - Preparation Course</td>
+            <td data-label="Hours">16.2</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloud_guru_aws_practitioner.webp" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-09" data-hours="2.6" data-platform="A Cloud Guru" data-type="Course" data-expires="">
+            <td data-label="Course">Hadoop Quick Start</td>
+            <td data-label="Hours">2.6</td>
+            <td data-label="Platform">A Cloud Guru</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/acloudguru_Hadoop_Quick_Start.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-09-09" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Amazon EMR Getting Started</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-09-09</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Amazon%20EMR%20Getting%20Started.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-08-07" data-hours="4.5" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">Hands-on with Amazon Redshift</td>
+            <td data-label="Hours">4.5</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-08-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_Hands-on%20with%20Amazon%20Redshift.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-06-25" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Feature Engineering with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-06-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Feature%20Engineering%20with%20PySpark.pdf%20" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-04-07" data-hours="1.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to ChatGPT</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-04-07</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction_to_chatgpt.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-24" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Joining Data in SQL</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-24</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Joining%20Data%20in%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-12" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Intermediate SQL</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-12</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Intermediate%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2023" data-date="2023-02-06" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to AWS Boto in Python</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2023-02-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20AWS%20Boto%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-12-12" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Big Data with PySpark</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-12-12</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Introduction%20to%20Big%20Data%20with%20PySpark.png" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-11-15" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Cleaning Data with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-11-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Cleaning%20Data%20with%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-20" data-hours="7.5" data-platform="Udemy" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Lambda - A Practical Guide</td>
+            <td data-label="Hours">7.5</td>
+            <td data-label="Platform">Udemy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/udemy_AWS%20Lambda%20-%20A%20Practical%20Guide.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-14" data-hours="1.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">Getting Started with AWS Glue</td>
+            <td data-label="Hours">1.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-14</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Glue.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-10-13" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Big Data Fundamentals with PySpark</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-10-13</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Big%20Data%20Fundamentals%20with%20PySpark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-09-17" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to SQL Server</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-09-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20SQL%20Server.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-08-13" data-hours="2.0" data-platform="AWS Skill Builder" data-type="Course" data-expires="">
+            <td data-label="Course">AWS Lambda Foundations </td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">AWS Skill Builder</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-08-13</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/AWS_SkillBuilder_Lambda.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-06-23" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Foundations of Probability in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-06-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Foundations%20of%20Probability%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-05-05" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Scala</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-05-05</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Scala.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-04-20" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Pyspark</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-04-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_introduction%20to%20pyspark.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-04-18" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Creating PostgreSQL Databases</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-04-18</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Creating%20PostgreSQL%20Databases.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-03-04" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Airflow in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-03-04</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Airflow%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-03-03" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Relational Databases in SQL</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-03-03</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Relational%20Databases%20in%20SQL.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-26" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Data Engineering</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-26</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Data%20Engineering.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-25" data-hours="2.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Understanding Cloud Computing</td>
+            <td data-label="Hours">2.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-25</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Understanding%20Cloud%20Computing.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-24" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Writing Efficient Code with Pandas</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-24</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Code%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-22" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Bash Scripting</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Bash%20Scripting.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-20" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Data Processing in Shell</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-20</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Data%20Processing%20in%20Shell.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-19" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to  Shell</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-19</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20%20Shell.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-15" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Regular Expressions in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-15</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Regular%20Expressions%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-02-11" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Writing Efficient Python Code</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-02-11</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Writing%20Efficient%20Python%20Code.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-23" data-hours="" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Python Data Science Toolbox (Part 2)</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Python%20Data%20Science%20Toolbox%20%28Part%202%29.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-23" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Introduction to Power BI</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-23</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Introduction%20to%20Power%20BI.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2022" data-date="2022-01-22" data-hours="4.0" data-platform="DataCamp" data-type="Course" data-expires="">
+            <td data-label="Course">Streamlined Data Ingestion with Pandas</td>
+            <td data-label="Hours">4.0</td>
+            <td data-label="Platform">DataCamp</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2022-01-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/datacamp_Streamlined%20Data%20Ingestion%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-12-31" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Exploratory Data Analysis in Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-12-31</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Exploratory%20Data%20Analysis%20in%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-10-10" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn the Basics of Regular Expressions</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-10-10</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Basics%20of%20Regular%20Expressions.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-09-06" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">How to Clean Data with Python</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-09-06</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_How%20to%20Clean%20Data%20with%20Python.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-27" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Bash Scripting</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-27</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Bash%20Scripting.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-22" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Statistics with NumPy</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-22</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Statistics%20with%20NumPy.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-08-17" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn the Command Line</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-08-17</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20the%20Command%20Line.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-07-16" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn SQL Course</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-07-16</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20SQL%20Course.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-04-14" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Python 3</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-04-14</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Python3.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+
+        <tr data-year="2021" data-date="2021-02-10" data-hours="" data-platform="CodeCademy" data-type="Course" data-expires="">
+            <td data-label="Course">Learn Data Analysis with Pandas</td>
+            <td data-label="Hours"><span class="muted">—</span></td>
+            <td data-label="Platform">CodeCademy</td>
+            <td data-label="Type">Course</td>
+            <td data-label="Date">2021-02-10</td>
+            <td data-label="Certificate"><a href="https://s33ding.s3.amazonaws.com/accomplishments/codecademy_Learn%20Data%20Analysis%20with%20Pandas.pdf" target="_blank" rel="noopener">View</a></td>
+        </tr>
+            </tbody>
+        </table>
+
+        <p class="all-courses"><a class="btn btn--ghost" href="accomplishments.html">All 81 courses and certificates &rarr;</a></p>
+
+        <footer class="page-foot">
+            Published at <a href="https://roberto.levav.it/dash.html">roberto.levav.it/dash.html</a>
+        </footer>
+    </div>
+</main>
+<footer class="site-footer">
+  <p>Roberto Moreira Diniz &middot; Brasília, Brazil</p>
+  <ul class="site-footer__links">
+    <li><a href="mailto:contato@levav.it">contato@levav.it</a></li>
+    <li><a href="https://www.linkedin.com/in/s33ding/">LinkedIn</a></li>
+    <li><a href="https://github.com/s33ding">GitHub</a></li>
+    <li>Built on AWS. Source: <a href="https://github.com/s33ding/my_resume">my_resume</a></li>
+  </ul>
+</footer>
+
+<script>
+function isLight() { return document.documentElement.getAttribute("data-theme") === "light"; }
+function setThemeUI() {
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  if (!icon || !label) return;
+  icon.textContent = isLight() ? "\u263E" : "\u2600";
+  label.textContent = isLight() ? label.dataset.dark : label.dataset.light;
+}
+function toggleTheme() {
+  var next = isLight() ? "dark" : "light";
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  if (next === "light") document.documentElement.setAttribute("data-theme", "light");
+  else document.documentElement.removeAttribute("data-theme");
+  setThemeUI();
+}
+setThemeUI();
+</script>
+
+    <script>
+        var table = document.getElementById("data-table");
+        var PALETTE = ["#2563eb","#8b7cff","#4ade80","#f59e0b","#ef4444","#06b6d4","#ec4899","#14b8a6","#a855f7","#f97316","#64748b"];
+        var charts = {};
+        var TC = {};
+        var CERTS = [];
+        var CERT_LABELS = { ok: "Valid", soon: "Expiring soon", expired: "Expired", none: "No expiry" };
+        function certStatus(exp) {
+            if (!exp) return "none";
+            var now = new Date();
+            if (exp <= now) return "expired";
+            var limit = new Date(now.getFullYear(), now.getMonth() + 12, now.getDate());
+            return exp <= limit ? "soon" : "ok";
+        }
+        function renderCerts() {
+            var body = document.getElementById("certExpiryBody");
+            if (!body) return;
+            var filter = document.getElementById("certFilter").value;
+            var shown = CERTS.filter(function(c){ return filter === "all" || c.status === filter; });
+            body.innerHTML = "";
+            shown.forEach(function(c){
+                var tr = document.createElement("tr");
+                var tdName = document.createElement("td");
+                tdName.setAttribute("data-label", "Certification");
+                tdName.textContent = c.name;
+                var tdDate = document.createElement("td");
+                tdDate.setAttribute("data-label", "Valid until");
+                tdDate.className = "exp";
+                tdDate.textContent = c.expStr || "no expiry";
+                var tdStatus = document.createElement("td");
+                tdStatus.setAttribute("data-label", "Status");
+                var badge = document.createElement("span");
+                badge.className = "status status--" + c.status;
+                badge.textContent = CERT_LABELS[c.status] + (c.exp && c.status !== "expired" ? " · " + c.remaining.replace("expiry in ", "") : "");
+                tdStatus.appendChild(badge);
+                tr.appendChild(tdName); tr.appendChild(tdDate); tr.appendChild(tdStatus);
+                body.appendChild(tr);
+            });
+            document.getElementById("certCount").textContent = shown.length + " of " + CERTS.length;
+            document.getElementById("certExpirySection").style.display = CERTS.length ? "" : "none";
+        }
+
+        function visibleRows() {
+            return Array.from(table.tBodies[0].getElementsByTagName("tr")).filter(function(r) { return r.style.display !== "none"; });
+        }
+
+        function aggregate(rows) {
+            var perYear = {}, hoursYear = {}, byPlatform = {}, byType = {};
+            var perMonth = {}, certYear = {}, courseYear = {};
+            rows.forEach(function(r) {
+                var y = r.getAttribute("data-year") || "—";
+                var h = parseFloat(r.getAttribute("data-hours")) || 0;
+                var p = (r.getAttribute("data-platform") || "").trim() || "—";
+                var t = (r.getAttribute("data-type") || "").trim() || "—";
+                var date = (r.getAttribute("data-date") || "").trim();
+                perYear[y] = (perYear[y] || 0) + 1;
+                hoursYear[y] = (hoursYear[y] || 0) + h;
+                byPlatform[p] = (byPlatform[p] || 0) + 1;
+                byType[t] = (byType[t] || 0) + 1;
+                if (/^\d{4}-\d{2}/.test(date)) {
+                    var ym = date.substring(0, 7);
+                    perMonth[ym] = (perMonth[ym] || 0) + 1;
+                }
+                var isCert = t.toLowerCase().indexOf("certification") > -1;
+                if (isCert) certYear[y] = (certYear[y] || 0) + 1;
+                else courseYear[y] = (courseYear[y] || 0) + 1;
+            });
+            return { perYear: perYear, hoursYear: hoursYear, byPlatform: byPlatform, byType: byType,
+                     perMonth: perMonth, certYear: certYear, courseYear: courseYear };
+        }
+
+        function pctChange(curr, prev) {
+            if (prev === 0) return curr > 0 ? 100 : 0;
+            return ((curr - prev) / prev) * 100;
+        }
+
+        function renderPct(el, pct, hasPrev) {
+            var node = document.getElementById(el);
+            if (!hasPrev) { node.className = "pct flat"; node.innerText = "—"; return; }
+            var cls = pct > 0 ? "up" : (pct < 0 ? "down" : "flat");
+            var arrow = pct > 0 ? "▲" : (pct < 0 ? "▼" : "•");
+            node.className = "pct " + cls;
+            node.innerText = arrow + " " + Math.abs(pct).toFixed(0) + "%";
+        }
+
+        function sortedKeys(obj, numeric) {
+            var keys = Object.keys(obj);
+            if (numeric) keys.sort(function(a, b) { return (parseInt(a)||0) - (parseInt(b)||0); });
+            else keys.sort(function(a, b) { return obj[b] - obj[a]; });
+            return keys;
+        }
+
+        function buildCharts() {
+            var a = aggregate(visibleRows());
+
+            // --- Growth cards ---
+            // YoY = year-to-date vs the SAME period last year, using TODAY's date
+            // as the cutoff (not the last month with data). This measures the real
+            // gap: how far behind the current year is through today's month.
+            var today = new Date();
+            var cy = today.getFullYear();          // current calendar year (today)
+            var py = cy - 1;                        // previous year
+            var cutMonth = today.getMonth() + 1;    // 1-12, today's month = YTD cutoff
+            var currYtd = 0, prevYtd = 0;
+            Object.keys(a.perMonth).forEach(function(ym) {
+                var yr = parseInt(ym.substring(0, 4)), mo = parseInt(ym.substring(5, 7));
+                if (yr === cy && mo <= cutMonth) currYtd += a.perMonth[ym];
+                if (yr === py && mo <= cutMonth) prevYtd += a.perMonth[ym];
+            });
+            var fullPrev = a.perYear[String(py)] || 0;
+            renderPct("yoyPct", pctChange(currYtd, prevYtd), true);
+            var monthName = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][cutMonth] || "";
+            document.getElementById("yoySub").innerText =
+                currYtd + " entries by " + monthName + " " + cy + " vs " + prevYtd + " by " + monthName + " " + py + " (same period)";
+
+            // This month vs last month (real calendar months, based on today)
+            function ymOffset(base, delta) {
+                var y = base.getFullYear(), m = base.getMonth() + delta;
+                y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+                return y + "-" + (m + 1 < 10 ? "0" + (m + 1) : (m + 1));
+            }
+            var thisMonth = ymOffset(today, 0);
+            var lastMonth = ymOffset(today, -1);
+            var curMo = a.perMonth[thisMonth] || 0;
+            var prevMo = a.perMonth[lastMonth] || 0;
+            var MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+            var curLbl = MN[parseInt(thisMonth.substring(5, 7)) - 1] + " " + thisMonth.substring(0, 4);
+            var prevLbl = MN[parseInt(lastMonth.substring(5, 7)) - 1] + " " + lastMonth.substring(0, 4);
+            renderPct("momPct", pctChange(curMo, prevMo), true);
+            document.getElementById("momSub").innerText =
+                curMo + " entries this month (" + curLbl + ") vs " + prevMo + " last month (" + prevLbl + ")";
+
+            // Active Certifications: count professional certifications and how many
+            // are still valid (no expiry date, or expiry date in the future).
+            // Computed from the data-expires / data-type attributes on each row.
+            var certRows = Array.prototype.slice.call(table.tBodies[0].rows).filter(function(r){
+                return (r.getAttribute("data-type") || "").toLowerCase().indexOf("certification") > -1;
+            });
+            var now = new Date();
+            function fmtRemaining(expStr){
+                // Returns "x mth y days" until expiry, or "expired" / "no expiry".
+                if (!expStr || expStr.toLowerCase() === "nan") return "no expiry";
+                var exp = new Date(expStr + "T00:00:00");
+                if (isNaN(exp.getTime())) return "no expiry";
+                if (exp <= now) return "expired";
+                var months = (exp.getFullYear() - now.getFullYear()) * 12 + (exp.getMonth() - now.getMonth());
+                var anchor = new Date(now.getFullYear(), now.getMonth() + months, now.getDate());
+                if (anchor > exp) { months--; anchor = new Date(now.getFullYear(), now.getMonth() + months, now.getDate()); }
+                var days = Math.round((exp - anchor) / 86400000);
+                return "expiry in " + months + " mth " + days + " days";
+            }
+            function isActive(expStr){
+                if (!expStr || expStr.toLowerCase() === "nan") return true;
+                var exp = new Date(expStr + "T00:00:00");
+                if (isNaN(exp.getTime())) return true;
+                return exp > now;
+            }
+            var certCount = certRows.length;
+            var activeCount = certRows.filter(function(r){ return isActive(r.getAttribute("data-expires")); }).length;
+            document.getElementById("certTotal").className = "pct flat";
+            document.getElementById("certTotal").innerText = activeCount + "/" + certCount;
+            document.getElementById("certSub").innerText =
+                certCount ? activeCount + " of " + certCount + " active" : "no professional certifications";
+
+            // Certification list: status, date and filter (see renderCerts)
+            CERTS = certRows.map(function(r){
+                var expStr = (r.getAttribute("data-expires") || "").trim();
+                if (expStr.toLowerCase() === "nan") expStr = "";
+                var exp = expStr ? new Date(expStr + "T00:00:00") : null;
+                if (exp && isNaN(exp.getTime())) exp = null;
+                return { name: (r.cells[0].textContent || "").trim(), expStr: expStr, exp: exp,
+                         status: certStatus(exp), remaining: fmtRemaining(expStr) };
+            });
+            CERTS.sort(function(x, y){
+                if (!x.exp && !y.exp) return x.name.localeCompare(y.name);
+                if (!x.exp) return 1;
+                if (!y.exp) return -1;
+                return x.exp - y.exp;
+            });
+            renderCerts();
+
+            var activeYears = Object.keys(a.perYear).filter(function(k){ return k !== "—"; }).length;
+            var totalEntries = visibleRows().length;
+            var avg = activeYears ? (totalEntries / activeYears) : 0;
+            document.getElementById("avgYear").className = "pct flat";
+            document.getElementById("avgYear").innerText = avg.toFixed(1);
+            document.getElementById("avgSub").innerText = totalEntries + " entries over " + activeYears + " years";
+
+            // --- Continuous month axis from first entry until TODAY (fills gaps) ---
+            var presentMonths = sortedKeys(a.perMonth, true);
+            function fullMonthAxis(firstYm) {
+                if (!firstYm) return [];
+                var axis = [];
+                var y = parseInt(firstYm.substring(0, 4)), m = parseInt(firstYm.substring(5, 7));
+                var now = new Date();
+                var endY = now.getFullYear(), endM = now.getMonth() + 1;
+                while (y < endY || (y === endY && m <= endM)) {
+                    axis.push(y + "-" + (m < 10 ? "0" + m : m));
+                    m++; if (m > 12) { m = 1; y++; }
+                }
+                return axis;
+            }
+            var mKeys = fullMonthAxis(presentMonths[0]);
+
+            // --- Line: cumulative entries over time (até hoje) ---
+            var cum = 0;
+            var cumData = mKeys.map(function(k){ cum += (a.perMonth[k] || 0); return cum; });
+            charts.cumulative = new Chart(document.getElementById("chartCumulative"), {
+                type: "line",
+                data: { labels: mKeys, datasets: [{ label: "Cumulative", data: cumData, borderColor: TC.blue, backgroundColor: TC.blueFill, fill: true, tension: 0.25, pointRadius: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { maxTicksLimit: 10 } } } }
+            });
+
+            // --- Line: entries per month (até hoje, com linha de média) ---
+            var monthVals = mKeys.map(function(k){ return a.perMonth[k] || 0; });
+            var monthAvg = monthVals.length ? (monthVals.reduce(function(s, v){ return s + v; }, 0) / monthVals.length) : 0;
+            charts.monthly = new Chart(document.getElementById("chartMonthly"), {
+                type: "line",
+                data: { labels: mKeys, datasets: [
+                    { label: "Entries", data: monthVals, borderColor: TC.violet, backgroundColor: TC.violetFill, fill: true, tension: 0.25, pointRadius: 0, order: 2 },
+                    { label: "Avg (" + monthAvg.toFixed(1) + "/mo)", data: mKeys.map(function(){ return monthAvg; }), borderColor: TC.amber, borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false, tension: 0, order: 1 }
+                ] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: "top", labels: { boxWidth: 12, font: { size: 10 } } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { maxTicksLimit: 10 } } } }
+            });
+
+            // --- Stacked bar: courses vs certifications per year ---
+            var cyKeys = sortedKeys(a.perYear, true).filter(function(k){ return k !== "—"; });
+            charts.certYear = new Chart(document.getElementById("chartCertYear"), {
+                type: "bar",
+                data: { labels: cyKeys, datasets: [
+                    { label: "Courses", data: cyKeys.map(function(k){return a.courseYear[k]||0;}), backgroundColor: TC.blue, borderRadius: 4 },
+                    { label: "Certifications", data: cyKeys.map(function(k){return a.certYear[k]||0;}), backgroundColor: TC.amber, borderRadius: 4 }
+                ] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
+            });
+
+            // --- Bar: certifications per year (dedicated) ---
+            var certKeys = sortedKeys(a.certYear, true).filter(function(k){ return k !== "—"; });
+            charts.certOnly = new Chart(document.getElementById("chartCertOnly"), {
+                type: "bar",
+                data: { labels: certKeys, datasets: [{ label: "Certifications", data: certKeys.map(function(k){return a.certYear[k]||0;}), backgroundColor: TC.amber, borderRadius: 4 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0, stepSize: 1 } } } }
+            });
+
+            var yKeys = sortedKeys(a.perYear, true);
+            charts.year = new Chart(document.getElementById("chartYear"), {
+                type: "bar",
+                data: { labels: yKeys, datasets: [{ label: "Entries", data: yKeys.map(function(k){return a.perYear[k];}), backgroundColor: TC.blue, borderRadius: 4 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+            });
+
+            var hKeys = sortedKeys(a.hoursYear, true);
+            charts.hours = new Chart(document.getElementById("chartHours"), {
+                type: "bar",
+                data: { labels: hKeys, datasets: [{ label: "Hours", data: hKeys.map(function(k){return Math.round(a.hoursYear[k]*10)/10;}), backgroundColor: TC.green, borderRadius: 4 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            var pKeys = sortedKeys(a.byPlatform, false);
+            charts.platform = new Chart(document.getElementById("chartPlatform"), {
+                type: "doughnut",
+                data: { labels: pKeys, datasets: [{ data: pKeys.map(function(k){return a.byPlatform[k];}), backgroundColor: pKeys.map(function(_, i){return PALETTE[i % PALETTE.length];}) }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 10 } } } } }
+            });
+
+            var tKeys = sortedKeys(a.byType, false);
+            charts.type = new Chart(document.getElementById("chartType"), {
+                type: "doughnut",
+                data: { labels: tKeys, datasets: [{ data: tKeys.map(function(k){return a.byType[k];}), backgroundColor: tKeys.map(function(_, i){return PALETTE[i % PALETTE.length];}) }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11 } } } } }
+            });
+            buildGoalsChart();
+        }
+
+        // Next goals are fetched at runtime from the backend API (GET /goals),
+        // which reads the ProgressTracker table shared with s3-progress-logger.
+        var GOALS_API_URL = "https://1j0guararl.execute-api.us-east-1.amazonaws.com/prod/goals";
+        var PRIORITY_GOALS = ["Certified Kubernetes Administrator (CKA) - KodeKloud", "AWS Machine Learning Associates - KodeKloud"];
+        var GOALS_DATASETS = [];
+        // x is a Chart.js time axis fitted to the earliest and latest logged
+        // timestamp (same idea as s3-progress-logger's Plotly graphs).
+        var GOALS_XMIN = null, GOALS_XMAX = null;
+        // Accepts "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM:SS" (local time, as logged).
+        function toDate(d) { d = String(d).slice(0, 19); return new Date(d.length === 10 ? d + "T00:00:00" : d); }
+        function goalsSeries(goals) {
+            var all = [];
+            goals.forEach(function(g) { (g.history || []).forEach(function(h) { var t = toDate(h[0]); if (!isNaN(t)) all.push(t); }); });
+            if (!all.length) { GOALS_DATASETS = []; return; }
+            GOALS_XMIN = new Date(Math.min.apply(null, all));
+            GOALS_XMAX = new Date(Math.max.apply(null, all));
+            GOALS_DATASETS = goals.map(function(g) {
+                var pts = (g.history || [])
+                    .map(function(h) { return { x: toDate(h[0]), y: h[1] }; })
+                    .filter(function(p) { return !isNaN(p.x); })
+                    .sort(function(a, b) { return a.x - b.x; });
+                return { label: g.name, raw: pts };
+            });
+        }
+        function isPriority(g) { return PRIORITY_GOALS.indexOf(g.name) > -1; }
+        function renderSpotlight(goals) {
+            var box = document.getElementById("goalsSpotlight");
+            if (!box) return;
+            box.innerHTML = "";
+            PRIORITY_GOALS.forEach(function(name) {
+                var g = goals.filter(function(x) { return x.name === name; })[0];
+                if (!g) return;
+                var pct = Math.max(0, Math.min(100, parseInt(g.progress, 10) || 0));
+                var card = document.createElement("div");
+                card.className = "spot";
+                var title = document.createElement("p");
+                title.className = "spot__name";
+                title.textContent = g.name;
+                var num = document.createElement("p");
+                num.className = "spot__pct";
+                num.textContent = pct + "%";
+                var bar = document.createElement("div");
+                bar.className = "goal-bar spot__bar" + (pct >= 100 ? " done" : "");
+                bar.innerHTML = '<span style="width:' + pct + '%"></span>';
+                var upd = document.createElement("p");
+                upd.className = "spot__upd";
+                upd.textContent = "Updated " + (g.updated || "");
+                card.appendChild(title); card.appendChild(num); card.appendChild(bar); card.appendChild(upd);
+                box.appendChild(card);
+            });
+        }
+        function renderGoals(goals) {
+            var body = document.getElementById("goalsBody");
+            body.innerHTML = "";
+            renderSpotlight(goals);
+            goals = goals.slice().sort(function(a, b) {
+                var ia = PRIORITY_GOALS.indexOf(a.name), ib = PRIORITY_GOALS.indexOf(b.name);
+                if (ia < 0) ia = 999;
+                if (ib < 0) ib = 999;
+                return ia - ib;
+            });
+            goals.forEach(function(g) {
+                var pct = Math.max(0, Math.min(100, parseInt(g.progress, 10) || 0));
+                var tr = document.createElement("tr");
+                if (isPriority(g)) tr.className = "goal-priority";
+                var tdName = document.createElement("td");
+                tdName.setAttribute("data-label", "Goal");
+                if (/^https?:[/][/]/.test(g.link || "")) {
+                    var a = document.createElement("a");
+                    a.href = g.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = g.name;
+                    tdName.appendChild(a);
+                } else {
+                    tdName.textContent = g.name;
+                }
+                var tdPct = document.createElement("td");
+                tdPct.setAttribute("data-label", "Progress");
+                var done = pct >= 100;
+                tdPct.innerHTML = '<div class="goal-bar' + (done ? ' done' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct +
+                    '"><span style="width:' + pct + '%"></span></div><span class="goal-pct' + (done ? ' done' : '') + '">' + (done ? '&#10003; Completed' : pct + '%') + '</span>';
+                var tdUpd = document.createElement("td");
+                tdUpd.setAttribute("data-label", "Updated");
+                tdUpd.className = "exp";
+                tdUpd.textContent = g.updated || "";
+                tr.appendChild(tdName); tr.appendChild(tdPct); tr.appendChild(tdUpd);
+                body.appendChild(tr);
+            });
+        }
+        function loadGoals() {
+            if (!GOALS_API_URL) return;
+            fetch(GOALS_API_URL)
+                .then(function(r) { if (!r.ok) throw new Error("goals " + r.status); return r.json(); })
+                .then(function(d) {
+                    var goals = (d && d.items) || [];
+                    if (!goals.length) return;
+                    renderGoals(goals);
+                    goalsSeries(goals);
+                    document.getElementById("goalsSection").style.display = "";
+                    buildGoalsChart();
+                })
+                .catch(function(e) { console.warn("Could not load goals:", e); });
+        }
+        // x range from the datasets currently shown (legend clicks hide/show
+        // courses), so the axis always fits the visible data.
+        function goalsXRange(chart) {
+            var lo = Infinity, hi = -Infinity;
+            GOALS_DATASETS.forEach(function(ds, i) {
+                if (chart && !chart.isDatasetVisible(i)) return;
+                ds.raw.forEach(function(p) { var t = p.x.getTime(); if (t < lo) lo = t; if (t > hi) hi = t; });
+            });
+            if (lo === Infinity) { lo = GOALS_XMIN.getTime(); hi = GOALS_XMAX.getTime(); }
+            var last = hi;
+            // A single timestamp would give a zero-width range; pad by an hour each side.
+            if (lo === hi) { lo -= 3600000; hi += 3600000; }
+            return { min: lo, max: hi, last: last };
+        }
+        // Each line holds its latest value up to the newest visible timestamp.
+        function goalsPoints(ds, last) {
+            var pts = ds.raw.slice();
+            if (pts.length && pts[pts.length - 1].x.getTime() < last) pts.push({ x: new Date(last), y: pts[pts.length - 1].y });
+            return pts;
+        }
+        function buildGoalsChart() {
+            var el = document.getElementById("chartGoals");
+            if (!el || !GOALS_DATASETS.length) return;
+            if (charts.goals) charts.goals.destroy();
+            var xr = goalsXRange(null);
+            charts.goals = new Chart(el, {
+                type: "line",
+                data: { datasets: GOALS_DATASETS.map(function(ds, i) {
+                    var c = PALETTE[i % PALETTE.length];
+                    return { label: ds.label, data: goalsPoints(ds, xr.last), borderColor: c, backgroundColor: c,
+                             borderWidth: 2, tension: 0.2, spanGaps: true,
+                             pointRadius: ds.raw.length === 1 ? 5 : 3, pointHoverRadius: 6 };
+                }) },
+                options: { responsive: true, maintainAspectRatio: false,
+                    interaction: { mode: "nearest", axis: "x", intersect: false },
+                    plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } },
+                                         onClick: function(e, item, legend) {
+                                             var ch = legend.chart;
+                                             ch.setDatasetVisibility(item.datasetIndex, !ch.isDatasetVisible(item.datasetIndex));
+                                             var r = goalsXRange(ch);
+                                             ch.options.scales.x.min = r.min; ch.options.scales.x.max = r.max;
+                                             ch.data.datasets.forEach(function(d, k) { d.data = goalsPoints(GOALS_DATASETS[k], r.last); });
+                                             ch.update();
+                                         } },
+                               tooltip: { callbacks: { label: function(c) { return c.dataset.label + ": " + c.parsed.y + "%"; } } } },
+                    scales: { x: { type: "time", min: xr.min, max: xr.max, time: { tooltipFormat: "yyyy-MM-dd HH:mm", displayFormats: { minute: "HH:mm", hour: "MMM d HH:mm", day: "yyyy-MM-dd", week: "yyyy-MM-dd", month: "yyyy-MM" } }, ticks: { maxTicksLimit: 8 } },
+                             y: { min: 0, max: 100, ticks: { stepSize: 25, callback: function(v) { return v + "%"; } } } } }
+            });
+        }
+
+        function refreshCharts() {
+            Object.keys(charts).forEach(function(k) { if (charts[k]) charts[k].destroy(); });
+            buildCharts();
+        }
+
+        function updateStatistics() {
+            var rows = visibleRows();
+            var totalHours = 0, platforms = {};
+            rows.forEach(function(r) {
+                totalHours += parseFloat(r.getAttribute("data-hours")) || 0;
+                var p = (r.getAttribute("data-platform") || "").trim();
+                if (p) platforms[p] = true;
+            });
+            document.getElementById("totalCourses").innerText = rows.length;
+            document.getElementById("totalHours").innerText = totalHours.toFixed(1);
+            document.getElementById("totalPlatforms").innerText = Object.keys(platforms).length;
+            var hint = document.getElementById("reportHint");
+            if (hint) hint.innerText = rows.length + " entries";
+        }
+
+        function csvCell(v) {
+            v = (v == null ? "" : String(v));
+            return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+        }
+
+        function downloadReport() {
+            var rows = visibleRows();
+            var header = ["Course", "Hours", "Platform", "Type", "Date", "Certificate"];
+            var lines = [header.map(csvCell).join(",")];
+            rows.forEach(function(r) {
+                var cells = r.getElementsByTagName("td");
+                var course = (cells[0] && cells[0].textContent || "").trim();
+                var hours = (r.getAttribute("data-hours") || "").trim();
+                var platform = (r.getAttribute("data-platform") || "").trim();
+                var type = (r.getAttribute("data-type") || "").trim();
+                var date = (r.getAttribute("data-date") || "").trim();
+                var link = "";
+                var a = cells[5] && cells[5].getElementsByTagName("a")[0];
+                if (a) link = a.getAttribute("href") || "";
+                lines.push([course, hours, platform, type, date, link].map(csvCell).join(","));
+            });
+            var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            var url = URL.createObjectURL(blob);
+            var stamp = new Date().toISOString().substring(0, 10);
+            var a2 = document.createElement("a");
+            a2.href = url;
+            a2.download = "accomplishments-report-" + stamp + ".csv";
+            document.body.appendChild(a2);
+            a2.click();
+            document.body.removeChild(a2);
+            URL.revokeObjectURL(url);
+        }
+
+        function sortTable(n, type) {
+            var rows = Array.from(table.tBodies[0].rows);
+            var ascending = table.getAttribute("data-sort-col") != n || table.getAttribute("data-sort-dir") !== "asc";
+            table.setAttribute("data-sort-col", n);
+            table.setAttribute("data-sort-dir", ascending ? "asc" : "desc");
+            rows.sort(function(a, b) {
+                var x = a.cells[n].innerText.trim(), y = b.cells[n].innerText.trim();
+                if (type === "num") { return ascending ? (parseFloat(x)||0) - (parseFloat(y)||0) : (parseFloat(y)||0) - (parseFloat(x)||0); }
+                return ascending ? x.localeCompare(y) : y.localeCompare(x);
+            });
+            rows.forEach(function(r) { table.tBodies[0].appendChild(r); });
+        }
+
+        // Theme-aware defaults for Chart.js (grid lines + ticks follow theme)
+        function applyChartTheme() {
+            if (!window.Chart) return;
+            var dark = document.documentElement.getAttribute("data-theme") !== "light";
+            Chart.defaults.color = dark ? "#8c909f" : "#5b6275";
+            Chart.defaults.borderColor = dark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)";
+            Chart.defaults.plugins.tooltip.backgroundColor = dark ? "#1c1c1f" : "rgba(14,20,37,0.92)";
+            Chart.defaults.plugins.tooltip.borderColor = dark ? "#424754" : "rgba(0,0,0,0)";
+            Chart.defaults.plugins.tooltip.borderWidth = dark ? 1 : 0;
+            Chart.defaults.plugins.tooltip.titleColor = "#dce1fb";
+            Chart.defaults.plugins.tooltip.bodyColor = "#dce1fb";
+            TC = dark
+                ? { blue: "#4d8eff", blueFill: "rgba(77,142,255,0.16)", violet: "#818cf8", violetFill: "rgba(129,140,248,0.16)", amber: "#f2b84b", green: "#4ade80" }
+                : { blue: "#2563eb", blueFill: "rgba(37,99,235,0.12)", violet: "#8b7cff", violetFill: "rgba(139,124,255,0.12)", amber: "#f59e0b", green: "#4ade80" };
+            PALETTE = dark
+                ? ["#4d8eff","#818cf8","#4ade80","#f2b84b","#ff7b72","#38bdf8","#f778ba","#2dd4bf","#c297ff","#ffa657","#8c909f"]
+                : ["#2563eb","#8b7cff","#4ade80","#f59e0b","#ef4444","#06b6d4","#ec4899","#14b8a6","#a855f7","#f97316","#64748b"];
+        }
+        applyChartTheme();
+
+        function fmt(n) { return (n || 0).toLocaleString("en-US"); }
+
+        function loadGitHub() {
+            // Monthly contribution counts are refreshed every 14 days by the
+            // s33ding-github-contributions-sync Lambda into github-contributions.json
+            // (same bucket as this page). If that file is missing, fall back to the
+            // public API. Only monthly counts are used, no profile data.
+            fetch("github-contributions.json")
+                .then(function(r) { if (!r.ok) throw new Error("no snapshot"); return r.json(); })
+                .then(function(d) { buildCombo((d && d.monthly) || {}); })
+                .catch(loadGitHubLive);
+        }
+
+        function loadGitHubLive() {
+            var startYear = 2021;                       // first year of data in the dash
+            var endYear = new Date().getFullYear();
+            var years = [];
+            for (var y = startYear; y <= endYear; y++) years.push("y=" + y);
+            var url = "https://github-contributions-api.jogruber.de/v4/s33ding?" + years.join("&");
+
+            fetch(url)
+                .then(function(r) { return r.ok ? r.json() : null; })
+                .then(function(d) {
+                    var perMonth = {};
+                    if (d && d.contributions) {
+                        d.contributions.forEach(function(day) {
+                            if (day.count > 0) {
+                                var ym = day.date.substring(0, 7);
+                                perMonth[ym] = (perMonth[ym] || 0) + day.count;
+                            }
+                        });
+                    }
+                    buildCombo(perMonth);
+                })
+                .catch(function() { buildCombo({}); });
+        }
+
+        // Cross-plot GitHub contributions × IESB subjects (approved + in
+        // progress) × courses completed from the base, all on a shared monthly
+        // time axis.
+        var ACAD_MONTHLY = {"2022-02": 7, "2022-03": 7, "2022-04": 7, "2022-05": 7, "2022-06": 7, "2026-08": 2, "2026-09": 2, "2026-10": 5, "2026-11": 2, "2026-12": 2, "2022-08": 2, "2022-09": 2, "2022-10": 2, "2022-11": 2, "2022-12": 2, "2025-08": 6, "2025-09": 6, "2025-10": 6, "2025-11": 6, "2025-12": 6, "2021-08": 6, "2021-09": 6, "2021-10": 6, "2021-11": 6, "2021-12": 6, "2021-02": 6, "2021-03": 6, "2021-04": 6, "2021-05": 6, "2021-06": 6, "2025-02": 6, "2025-03": 6, "2025-04": 6, "2025-05": 6, "2025-06": 6, "2023-08": 5, "2023-09": 5, "2023-10": 5, "2023-11": 5, "2023-12": 5, "2023-02": 4, "2023-03": 4, "2023-04": 4, "2023-05": 4, "2023-06": 4, "2024-08": 3, "2024-09": 3, "2024-10": 3, "2024-11": 3, "2024-12": 3, "2026-02": 2, "2026-03": 2, "2026-04": 2, "2026-05": 2, "2026-06": 2, "2024-02": 3, "2024-03": 3, "2024-04": 3, "2024-05": 3, "2024-06": 3};
+        var PDI_MONTHLY = {"2026-11": 16, "2026-12": 8, "2025-08": 38, "2025-12": 26, "2026-03": 18, "2026-04": 3, "2025-11": 3, "2025-07": 25, "2025-10": 13, "2025-09": 10, "2026-09": 2, "2026-01": 14, "2026-02": 7, "2026-06": 7, "2026-08": 6};
+        // Private GitHub contributions per month, collected at build time with an
+        // authenticated token (portfolio/github_private.py). Counts only.
+        var GH_PRIVATE_MONTHLY = {"2022-04": 8, "2022-05": 35, "2022-06": 2, "2022-08": 5, "2022-09": 31, "2022-10": 3, "2022-11": 34, "2022-12": 57, "2023-01": 33, "2023-02": 20, "2023-03": 36, "2023-04": 8, "2023-05": 10, "2023-07": 9, "2023-08": 11, "2023-09": 4, "2023-10": 11, "2023-11": 8, "2024-01": 4, "2024-02": 2, "2024-03": 16, "2024-05": 20, "2024-07": 8, "2024-08": 2, "2024-09": 5, "2024-10": 5, "2024-12": 4, "2025-01": 5, "2025-02": 12, "2025-03": 6, "2025-05": 4, "2025-06": 5, "2025-08": 35, "2025-09": 9, "2025-10": 12, "2025-12": 2, "2026-01": 6, "2026-03": 5, "2026-04": 617, "2026-05": 1279, "2026-06": 613, "2026-07": 1006, "2026-08": 175, "2026-09": 774, "2026-10": 361, "2026-11": 270, "2026-12": 237};
+
+        function coursesPerMonth() {
+            // completed courses from the accomplishments table (all rows, not filtered)
+            var res = {};
+            Array.from(table.tBodies[0].getElementsByTagName("tr")).forEach(function(r) {
+                var date = (r.getAttribute("data-date") || "").trim();
+                if (/^\d{4}-\d{2}/.test(date)) {
+                    var ym = date.substring(0, 7);
+                    res[ym] = (res[ym] || 0) + 1;
+                }
+            });
+            return res;
+        }
+
+        function buildCombo(ghMonthly) {
+            var courses = coursesPerMonth();
+            // union of all months across the sources
+            var monthsSet = {};
+            [ghMonthly, GH_PRIVATE_MONTHLY, ACAD_MONTHLY, courses, PDI_MONTHLY].forEach(function(obj) {
+                Object.keys(obj).forEach(function(k) { monthsSet[k] = true; });
+            });
+            var months = Object.keys(monthsSet).sort();
+            if (!months.length) return;
+
+            document.getElementById("comboSection").style.display = "";
+            // The public calendar already includes private contributions (profile
+            // setting "Include private contributions" is on), so public = calendar - private.
+            var ghPriv = months.map(function(m) { return GH_PRIVATE_MONTHLY[m] || 0; });
+            var gh = months.map(function(m, i) { return Math.max(0, (ghMonthly[m] || 0) - ghPriv[i]); });
+            var darkTheme = document.documentElement.getAttribute("data-theme") !== "light";
+            var privColor = darkTheme ? "#a371f7" : "#6f42c1";
+            var iesb = months.map(function(m) { return ACAD_MONTHLY[m] || 0; });
+            var crs = months.map(function(m) { return courses[m] || 0; });
+            var pdi = months.map(function(m) { return PDI_MONTHLY[m] || 0; });
+
+            if (charts.combo) charts.combo.destroy();
+            charts.combo = new Chart(document.getElementById("chartCombo"), {
+                data: { labels: months, datasets: [
+                    { type: "line", label: "GitHub private contributions", data: ghPriv, yAxisID: "yGh",
+                       borderColor: privColor, backgroundColor: privColor, fill: false, tension: 0.25, pointRadius: 0, borderWidth: 2,
+                       hidden: !Object.keys(GH_PRIVATE_MONTHLY).length },
+                    { type: "line", label: "GitHub public contributions", data: gh, yAxisID: "yGh",
+                       borderColor: "#4d8eff", backgroundColor: "rgba(77,142,255,0.14)", fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 },
+                    { type: "line", label: "PDI progress updates", data: pdi, yAxisID: "yGh",
+                       borderColor: "#ec4899", borderWidth: 2, pointRadius: 0, tension: 0.25, borderDash: [5, 3] },
+                    { type: "line", label: "IESB subjects (approved + in progress)", data: iesb, yAxisID: "yCount",
+                       borderColor: "#f59e0b", borderWidth: 2, pointRadius: 0, tension: 0.2, stepped: true },
+                    { type: "bar", label: "Courses completed", data: crs, yAxisID: "yCount",
+                       backgroundColor: "#4ade80", borderRadius: 3 }
+                ] },
+                options: { responsive: true, maintainAspectRatio: false,
+                    interaction: { mode: "index", intersect: false },
+                    plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { maxTicksLimit: 12 } },
+                        yGh: { type: "linear", position: "left", beginAtZero: true, title: { display: true, text: "GitHub", color: "#4d8eff" } },
+                        yCount: { type: "linear", position: "right", beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { precision: 0, stepSize: 1 }, title: { display: true, text: "IESB / Courses", color: "#8c909f" } }
+                    } }
+            });
+        }
+
+        // ---- Theme: dark by default, "light" is a saved choice (key: theme) ----
+        function applyTheme(theme) {
+            if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
+            else document.documentElement.removeAttribute("data-theme");
+            setThemeUI();
+            applyChartTheme();
+        }
+        function toggleTheme() {
+            var next = isLight() ? "dark" : "light";
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            applyTheme(next);
+            // rebuild charts so colors/grids match the new theme
+            Object.keys(charts).forEach(function(k) { if (charts[k]) charts[k].destroy(); });
+            charts = {};
+            buildCharts();
+            loadGitHub();
+        }
+        setThemeUI();
+
+        window.onload = function() { updateStatistics(); buildCharts(); loadGitHub(); loadGoals(); };
+    </script>
+</body>
+</html>

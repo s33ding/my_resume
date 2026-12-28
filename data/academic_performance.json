@@ -1,0 +1,22 @@
+{
+  "source": "Declaração de Desempenho, Centro Universitário IESB, issued 2026-12-25 (PDF kept privately; the verification code is printed on it)",
+  "course": "Ciência de Dados e Inteligência Artificial",
+  "institution": "Centro Universitário IESB",
+  "completed_term": "2026/2",
+  "issued": "2026-12-25",
+  "average": 8.73,
+  "scale_max": 10,
+  "subjects_total": 55,
+  "mentions": {
+    "SS": 22,
+    "MS": 14,
+    "MM": 18,
+    "MI": 0,
+    "OUTROS": 0,
+    "AD": 1
+  },
+  "verification": {
+    "url": "https://iesb.alunodigital.com.br/ValidarDocumento.aspx",
+    "code": "on request"
+  }
+}

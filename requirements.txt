@@ -1,2 +1,6 @@
-pylatex
+# Resume generator and site publisher (portfolio/). Python 3.13.
+boto3
 pandas
+pypdf
+pylatex
+qrcode[pil]

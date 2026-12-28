@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement or a new project for the portfolio
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal and alternatives
